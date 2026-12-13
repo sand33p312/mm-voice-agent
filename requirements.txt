@@ -1,0 +1,13 @@
+# Core, cross-platform dependencies (server, pipeline, benchmark).
+numpy>=1.26
+onnxruntime>=1.20
+kokoro-onnx>=0.6.1
+piper-tts>=1.9.0
+soundfile>=0.12
+pillow>=10.0
+httpx[http2]>=0.27
+python-dotenv>=1.0
+google-genai>=3.9.0
+aiohttp>=3.10
+pytest>=8.0
+pytest-asyncio>=0.24

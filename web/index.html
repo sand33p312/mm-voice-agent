@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saccade · real-time multimodal voice agent</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0d1014; --panel: #151a20; --line: #242c35; --text: #e6e9ee; --dim: #8a94a1;
+    --accent: #5eead4; --speech: #f5b544; --pause: #a78bfa; --bad: #f87171; --ok: #4ade80;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .02em; }
+  header h1 span { color: var(--dim); font-weight: 400; }
+  .pill { font: 12px var(--mono); padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); }
+  .pill.ok { color: var(--ok); border-color: #1f4d33; } .pill.bad { color: var(--bad); border-color: #5a2626; }
+  .spacer { flex: 1; }
+  button { background: var(--accent); color: #062a25; border: 0; border-radius: 8px; padding: 8px 16px;
+           font-weight: 600; cursor: pointer; } button.secondary { background: #26303b; color: var(--text); }
+  main { display: grid; grid-template-columns: minmax(320px, 1.1fr) minmax(320px, 1fr); gap: 16px; padding: 16px 22px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
+  .cam { position: relative; aspect-ratio: 4 / 3; background: #000; border-radius: 10px; overflow: hidden; }
+  .cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .cam .tag { position: absolute; left: 10px; top: 10px; font: 11px var(--mono); background: #000a; padding: 3px 8px; border-radius: 6px; }
+  .state { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .badge { font: 600 13px var(--mono); padding: 6px 12px; border-radius: 8px; background: #1d242c; min-width: 120px; text-align: center; }
+  .badge.speech { background: #3a2c10; color: var(--speech); } .badge.paused { background: #2a2145; color: var(--pause); }
+  .badge.pending { background: #2b2a1d; color: #e6d48a; }
+  .meter { position: relative; height: 14px; background: #0b0e12; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); }
+  .meter .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #2dd4bf, #f5b544); transition: width 60ms linear; }
+  .meter .mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff7; }
+  .row { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--dim); margin: 6px 0 12px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font: 12px var(--mono); }
+  .kv div:nth-child(odd) { color: var(--dim); }
+  #log { height: 260px; overflow: auto; font: 12px/1.6 var(--mono); background: #0b0e12; border-radius: 8px; padding: 8px 10px; border: 1px solid var(--line); }
+  #log .t { color: var(--dim); } #log .s { color: var(--speech); } #log .p { color: var(--pause); } #log .e { color: var(--accent); } #log .x { color: var(--bad); }
+  .full { grid-column: 1 / -1; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; min-height: 128px; }
+  .kf { flex: 0 0 auto; width: 148px; font: 11px var(--mono); color: var(--dim); }
+  .kf img { width: 148px; height: 111px; object-fit: cover; border-radius: 8px; border: 2px solid var(--line); display: block; }  /* NOT mirrored: exactly what the model sees */
+  .kf.current img { border-color: var(--accent); }
+  .kf .r { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #1d242c; color: var(--text); margin-top: 4px; }
+  .kf .r.in_motion { color: var(--speech); } .kf .r.restored { color: var(--pause); }
+  #scene { font: 12.5px/1.55 var(--mono); white-space: pre-wrap; background: #0b0e12; border: 1px solid var(--line);
+           border-radius: 8px; padding: 10px 12px; min-height: 120px; max-height: 260px; overflow: auto; }
+  .fresh { font: 11px var(--mono); padding: 2px 8px; border-radius: 99px; margin-left: 8px; }
+  .fresh.ok { background: #12301f; color: var(--ok); } .fresh.pending { background: #2b2a1d; color: #e6d48a; }
+  .vstate { font: 600 11px var(--mono); padding: 2px 8px; border-radius: 6px; background: #1d242c; }
+  .vstate.changing { color: var(--speech); background: #3a2c10; }
+  #chat { height: 300px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 85%; padding: 8px 12px; border-radius: 12px; font-size: 14px; }
+  .msg.user { align-self: flex-end; background: #1f2a36; }
+  .msg.agent { align-self: flex-start; background: #12302b; }
+  .msg.agent.cancelled { opacity: .45; text-decoration: line-through; }
+  .msg .tag { display: block; font: 10.5px var(--mono); color: var(--dim); margin-top: 3px; }
+  .ttfab { font: 600 42px var(--mono); letter-spacing: -.02em; }
+  .ttfab.good { color: var(--ok); } .ttfab.bad { color: var(--bad); }
+  .bars { margin-top: 10px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 8px; font: 11.5px var(--mono); color: var(--dim); margin: 3px 0; }
+  .bar .track { position: relative; height: 12px; background: #0b0e12; border-radius: 3px; }
+  .bar .seg { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+  .bar .limit { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--bad); opacity: .7; }
+  .dist { font: 12px var(--mono); color: var(--dim); margin-top: 8px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Saccade <span>· streaming multimodal voice agent</span></h1>
+  <span id="conn" class="pill">offline</span>
+  <span id="rtt" class="pill">rtt –</span>
+  <div class="spacer"></div>
+  <button id="start">Start</button>
+  <button id="stop" class="secondary" hidden>Stop</button>
+</header>
+<main>
+  <section class="panel">
+    <h2>Camera</h2>
+    <div class="cam"><video id="video" autoplay muted playsinline></video><span class="tag" id="camtag">camera off</span></div>
+  </section>
+  <section class="panel">
+    <h2>Voice activity</h2>
+    <div class="state"><div id="badge" class="badge">idle</div><div id="stateinfo" style="color:var(--dim);font:12px var(--mono)"></div></div>
+    <div class="meter"><div class="fill" id="probfill"></div><div class="mark" id="mark-on"></div><div class="mark" id="mark-off" style="background:#fff3"></div></div>
+    <div class="row"><span>speech probability <b id="prob">0.00</b></span><span>mic <b id="db">–</b> dBFS</span></div>
+    <h2>Pipeline</h2>
+    <div class="kv" id="kv">
+      <div>audio frames in</div><div id="k-audio">0</div>
+      <div>lost frames (filled)</div><div id="k-gaps">0</div>
+      <div>video fps (sent / accepted)</div><div id="k-video">0 / 0</div>
+      <div>VAD cost per 32 ms window</div><div id="k-vad">–</div>
+      <div>bus drops</div><div id="k-drops">0</div>
+      <div>utterances</div><div id="k-utt">0</div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Conversation</h2>
+    <div id="chat"></div>
+  </section>
+  <section class="panel">
+    <h2>Time to first audio byte (from the true end of your speech)</h2>
+    <div><span class="ttfab" id="ttfab">–</span> <span style="color:var(--dim);font:12px var(--mono)" id="ttfab-sub"></span></div>
+    <div class="bars" id="bars"></div>
+    <div class="dist" id="dist"></div>
+  </section>
+  <section class="panel full">
+    <h2>Saccades · keyframes sent to the vision model <span class="vstate" id="vstate">stable</span>
+      <span style="float:right;text-transform:none;letter-spacing:0" id="vsum">0 frames analysed</span></h2>
+    <div class="strip" id="strip"></div>
+  </section>
+  <section class="panel full">
+    <h2>Scene description (background, off the critical path) <span class="fresh" id="fresh">waiting</span></h2>
+    <div id="scene">No keyframe described yet.</div>
+  </section>
+  <section class="panel full">
+    <h2>Event log</h2>
+    <div id="log"></div>
+  </section>
+</main>
+<script src="/web/app.js" type="module"></script>
+</body>
+</html>

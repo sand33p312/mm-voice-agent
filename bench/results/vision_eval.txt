@@ -1,0 +1,35 @@
+
+410 frames (82 s at 5 fps), 10 scene states, analysis 2.42 ms/frame
+
+method                sent  saved  recall  gesture  decoys  blurred  lat.med  lat.max  img tokens
+-------------------------------------------------------------------------------------------------
+saccade                 11  97.3%    1.00      yes       0        0      0.4      0.4      22,528
+uniform@11              11  97.3%    0.70      yes       3        0      1.0      3.2      22,528
+1 fps                   82  80.0%    1.00      yes      51       16      0.4      0.8     167,936
+every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0      0.0     839,680
+
+selector: {'frames': 410, 'keyframes': 11, 'transients_rejected': 2, 'forced': 1, 'restored': 1}   -> /Users/sandeep/Desktop/mm-voice-agent/bench/results/vision_eval.json
+
+--- variant 1 ---
+method                sent  saved  recall  gesture  decoys  blurred  lat.med  lat.max  img tokens
+-------------------------------------------------------------------------------------------------
+saccade                 11  97.3%    1.00      yes       0        0      0.4      0.4      22,528
+uniform@11              11  97.3%    0.60      yes       2        2      1.6      8.0      22,528
+1 fps                   82  80.0%    1.00      yes      56       11      0.2      0.6     167,936
+every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0      0.0     839,680
+
+--- variant 2 ---
+method                sent  saved  recall  gesture  decoys  blurred  lat.med  lat.max  img tokens
+-------------------------------------------------------------------------------------------------
+saccade                 11  97.3%    1.00      yes       0        0      0.4      0.4      22,528
+uniform@11              11  97.3%    0.70      yes       3        0      1.5      4.0      22,528
+1 fps                   82  80.0%    1.00      yes      56       11      0.6      0.8     167,936
+every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0      0.0     839,680
+
+--- variant 3 ---
+method                sent  saved  recall  gesture  decoys  blurred  lat.med  lat.max  img tokens
+-------------------------------------------------------------------------------------------------
+saccade                 11  97.3%    1.00      yes       0        0      0.4      0.4      22,528
+uniform@11              11  97.3%    0.70      yes       3        0      1.4      3.8      22,528
+1 fps                   82  80.0%    1.00      yes      55       12      0.4      0.8     167,936
+every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0      0.0     839,680

@@ -1,0 +1,41 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# environments, caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# large or regenerated
+models/
+recordings/
+logs/
+bench/data/
+_to_delete/
+*.zip
+*.tgz
+
+# benchmark results are committed (evidence for the report), raw server logs are not
+bench/results/*server_log.txt
+bench/results/setup_log.txt
+bench/results/record_log.txt
+
+# LaTeX build files (the PDF is committed as docs/REPORT.pdf)
+docs/report/*.aux
+docs/report/*.log
+docs/report/*.out
+docs/report/*.fls
+docs/report/*.fdb_latexmk
+docs/report/*.toc
+docs/report/report.pdf
+
+# personal working notes and helper scripts (kept locally, not part of the submission)
+docs/DEMO_SCRIPT.md
+docs/DESIGN.md
+scripts/make_repo.sh
+bench/results/probe_log.txt

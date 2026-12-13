@@ -1,0 +1,16 @@
+1) the agent's own voice only (false barge-ins out of trials)
+   gate off  echo -30 dB: false barge-ins 6/6
+   gate off  echo -20 dB: false barge-ins 6/6
+   gate off  echo -14 dB: false barge-ins 6/6
+   gate on   echo -30 dB: false barge-ins 0/6
+   gate on   echo -20 dB: false barge-ins 1/6
+   gate on   echo -14 dB: false barge-ins 1/6
+2) the user interrupts over the echo: confirmation time after the first voiced sample
+   gate off  no echo     : median 85 ms, max 200 ms
+   gate off  echo -30 dB : never confirmed  (4 stopped by the echo before the user spoke)
+   gate off  echo -20 dB : never confirmed  (4 stopped by the echo before the user spoke)
+   gate off  echo -14 dB : never confirmed  (4 stopped by the echo before the user spoke)
+   gate on   no echo     : median 85 ms, max 200 ms
+   gate on   echo -30 dB : median 65 ms, max 100 ms
+   gate on   echo -20 dB : median 85 ms, max 100 ms
+   gate on   echo -14 dB : median 95 ms, max 140 ms

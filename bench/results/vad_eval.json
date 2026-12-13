@@ -1,0 +1,154 @@
+{
+ "params": {
+  "threshold_on": 0.5,
+  "threshold_off": 0.35,
+  "confirm_threshold": 0.8,
+  "min_speech_ms": 96,
+  "pause_ms": 64,
+  "end_ms": 1200,
+  "preroll_ms": 320,
+  "max_utterance_s": 30.0,
+  "speaking_boost": 0.15,
+  "barge_confirm_threshold": 0.7,
+  "barge_min_speech_ms": 64,
+  "merge_max_pause_ms": 700
+ },
+ "results": [
+  {
+   "condition": "clean",
+   "utterances": 16,
+   "detected": 16,
+   "recall": 1.0,
+   "false_triggers": 0,
+   "false_resumes": 0,
+   "false_trigger_at_ms": [],
+   "distractors": 5,
+   "distractors_triggered": 0,
+   "onset_error_ms": {
+    "mean": 12.0,
+    "median": 12.7,
+    "p90": 48.4,
+    "abs_mean": 19.6
+   },
+   "end_error_ms": {
+    "mean": 45.8,
+    "median": 57.8,
+    "p90": 74.8,
+    "abs_mean": 63.2
+   },
+   "endpoint_delay_ms": {
+    "mean": 109.8,
+    "median": 121.8,
+    "p90": 138.8,
+    "abs_mean": 111.4
+   },
+   "splits": 0,
+   "frame_precision": 0.962,
+   "frame_recall": 0.844,
+   "false_starts_rejected": 0,
+   "pauses_per_utterance": 1.38
+  },
+  {
+   "condition": "white20",
+   "utterances": 16,
+   "detected": 16,
+   "recall": 1.0,
+   "false_triggers": 0,
+   "false_resumes": 0,
+   "false_trigger_at_ms": [],
+   "distractors": 5,
+   "distractors_triggered": 0,
+   "onset_error_ms": {
+    "mean": 10.7,
+    "median": 6.1,
+    "p90": 33.2,
+    "abs_mean": 14.6
+   },
+   "end_error_ms": {
+    "mean": 10.5,
+    "median": 36.8,
+    "p90": 62.6,
+    "abs_mean": 60.4
+   },
+   "endpoint_delay_ms": {
+    "mean": 74.5,
+    "median": 100.8,
+    "p90": 126.6,
+    "abs_mean": 92.4
+   },
+   "splits": 1,
+   "frame_precision": 0.972,
+   "frame_recall": 0.82,
+   "false_starts_rejected": 0,
+   "pauses_per_utterance": 1.56
+  },
+  {
+   "condition": "pink10",
+   "utterances": 16,
+   "detected": 16,
+   "recall": 1.0,
+   "false_triggers": 0,
+   "false_resumes": 0,
+   "false_trigger_at_ms": [],
+   "distractors": 5,
+   "distractors_triggered": 0,
+   "onset_error_ms": {
+    "mean": 40.3,
+    "median": 5.8,
+    "p90": 61.7,
+    "abs_mean": 46.5
+   },
+   "end_error_ms": {
+    "mean": 25.2,
+    "median": 52.4,
+    "p90": 82.8,
+    "abs_mean": 65.0
+   },
+   "endpoint_delay_ms": {
+    "mean": 89.2,
+    "median": 116.4,
+    "p90": 146.8,
+    "abs_mean": 99.6
+   },
+   "splits": 0,
+   "frame_precision": 0.967,
+   "frame_recall": 0.808,
+   "false_starts_rejected": 1,
+   "pauses_per_utterance": 1.69
+  },
+  {
+   "condition": "afterpause",
+   "utterances": 16,
+   "detected": 16,
+   "recall": 1.0,
+   "false_triggers": 0,
+   "false_resumes": 0,
+   "false_trigger_at_ms": [],
+   "distractors": 16,
+   "distractors_triggered": 0,
+   "onset_error_ms": {
+    "mean": 11.0,
+    "median": 9.9,
+    "p90": 41.4,
+    "abs_mean": 16.9
+   },
+   "end_error_ms": {
+    "mean": 44.8,
+    "median": 63.5,
+    "p90": 76.5,
+    "abs_mean": 67.8
+   },
+   "endpoint_delay_ms": {
+    "mean": 108.8,
+    "median": 127.5,
+    "p90": 140.5,
+    "abs_mean": 115.8
+   },
+   "splits": 1,
+   "frame_precision": 0.959,
+   "frame_recall": 0.822,
+   "false_starts_rejected": 1,
+   "pauses_per_utterance": 1.44
+  }
+ ]
+}

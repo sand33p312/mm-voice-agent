@@ -1,0 +1,11 @@
+
+VAD params: on=0.5 off=0.35 confirm=0.8 min_speech=96 ms pause=64 ms end=1200 ms
+
+condition   recall  false  f.res  distr  onset err   end err  endpoint splits  frameP  frameR spec/utt
+------------------------------------------------------------------------------------------------------
+clean        1.000      0      0   0/5        12.7      57.8     121.8      0   0.962   0.844     1.38
+white20      1.000      0      0   0/5         6.1      36.8     100.8      1   0.972   0.820     1.56
+pink10       1.000      0      0   0/5         5.8      52.4     116.4      0   0.967   0.808     1.69
+afterpause   1.000      0      0   0/16        9.9      63.5     127.5      1   0.959   0.822     1.44
+
+(errors in ms, medians; endpoint = VAD's share of TTFAB)  -> bench/results/vad_eval.json

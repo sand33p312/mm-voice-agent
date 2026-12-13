@@ -1,0 +1,21 @@
+machine: Apple M1, RAM 8 GB, python 3.12.2
+net   api.groq.com                         tcp(~RTT) 6.3  tls 16.2
+net   generativelanguage.googleapis.com    tcp(~RTT) 6.2  tls 12.4
+groq  qwen/qwen3.8-27b text_only  ttft 111.8  first_phrase 115.7  errors 0
+groq  qwen/qwen3.8-27b with_image ttft 1247.5  first_phrase 1256.3  errors 0
+gemini gemini-3.5-flash-lite text_only  ttft 1075.1 (min 773.1, max 5141.2)  errors 0
+gemini gemini-3.5-flash-lite with_image ttft 1156.7 (min 949.2, max 1364.1)  errors 1
+live  gemini-3.8-live first audio None  InvalidStatus(Response(status_code=404, reason_phrase='Not Found', headers=Headers([('Content-Type', 'text/html'), ('Date', 'Thu, 10 Dec 2026 17:31:55 GMT'), ('Server', 'scaffolding on HTTPServer2'), ('Content-Length', '0'), ('X-XSS-Protection', '0'), ('X-Frame-Options', 'SAMEORIGIN'), ('X-Content-T
+tts   tts_kokoro:kokoro-v1.0.fp16.onnx:threads=default  1054.3 ms for 1.83 s audio
+tts   tts_kokoro:kokoro-v1.0.fp16.onnx:threads=4        1043.5 ms for 1.83 s audio
+tts   tts_kokoro:kokoro-v1.0.fp16.onnx:threads=2        1172.3 ms for 1.83 s audio
+tts   tts_kokoro:kokoro-v1.0.onnx:threads=4             1228.6 ms for 1.77 s audio
+tts   tts_piper:en_US-lessac-low                       67.0 ms for 1.9 s audio
+tts   tts_piper:en_US-lessac-medium                    89.3 ms for 1.85 s audio
+tts   kokoro_mlx ImportError("Kokoro requires the optional 'misaki' package for text processing. Install it with: pip install misaki")
+asr   parakeet batch 235.7 ms, streaming tail 710.5 ms -> 'What color is the object I can holding up to the camera?'
+asr   whisper-base.en-mlx            142.8 ms -> 'What color is the object I am holding up to the camera?'
+asr   whisper-small.en-mlx           627.3 ms -> 'What color is the object I am holding up to the camera?'
+vlm   mlx-community/SmolVLM2-256M-Video-Instruct-mlx ttft 3840.7 first_phrase 3881.3 rss 695.0 MB -> 'A red circle and a blue square.'
+vlm   mlx-community/SmolVLM2-500M-Video-Instruct-mlx ttft 4306.3 first_phrase 4385.9 rss 860.0 MB -> 'A red circle and a blue square, with the text "SACCADE 42" below them.'
+vlm   mlx-community/Qwen3-VL-2B-Instruct-4bit ttft 1893.5 first_phrase 2009.2 rss 1082.0 MB -> 'A red circle and a blue square, with the text "SACCADE 42".'

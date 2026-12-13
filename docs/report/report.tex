@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\renewcommand\ttdefault{lmtt}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B2545}
+\definecolor{accent}{HTML}{2E6FAC}
+\definecolor{soft}{HTML}{EEF3F8}
+\definecolor{warm}{HTML}{D97B29}
+\definecolor{good}{HTML}{3C8D5A}
+\definecolor{grey}{HTML}{6B7280}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.3em}
+\captionsetup{font=small,labelfont={bf,color=ink},margin=0.5cm}
+\setlist{itemsep=0.25em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{grey}Saccade: a sub-500\,ms multimodal voice agent}
+\fancyfoot[R]{\small\color{grey}\thepage}
+
+\newcommand{\ms}[1]{#1\,ms}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\repo}{\href{https://github.com/sand33p312/mm-voice-agent}{\texttt{github.com/sand33p312/mm-voice-agent}}}
+
+% ---------------------------------------------------------------- title
+\begin{document}
+
+\begin{titlepage}
+\vspace*{3.2cm}
+{\color{accent}\large\bfseries Topcoder challenge report\par}
+\vspace{0.4cm}
+{\color{ink}\Huge\bfseries Saccade\par}
+\vspace{0.3cm}
+{\color{ink}\LARGE A real-time multimodal voice agent\\[0.15em] that answers in under half a second\par}
+\vspace{1.2cm}
+{\large Sandeep\par}
+{\normalsize\color{grey}GitHub: \repo\par}
+\vspace{1.5cm}
+
+\begin{tikzpicture}
+  \fill[soft] (0,0) rectangle (\linewidth,4.3);
+  \node[anchor=north west,text width=0.92\linewidth,align=left] at (0.45,4.0) {
+    \textbf{\color{ink}What it does.} It watches your webcam, listens to your microphone and
+    answers out loud. You can talk over it and it stops.\\[0.6em]
+    \textbf{\color{ink}What it achieves} on a MacBook Air M1 with 8\,GB of RAM, using only
+    free-tier cloud models:\\[0.3em]
+    \begin{tabular}{@{}ll@{}}
+      Time to first audio byte & median \textbf{\ms{402}} (best run \ms{368}), 30/30 answers correct\\
+      Barge-in (stop talking)  & median \textbf{\ms{65}}, 90th percentile \ms{126}\\
+      Frames sent to the VLM   & \textbf{11 of 410} (97\% saved), every scene change kept\\
+      Voice detection          & 100\% recall, no false triggers, four noise conditions
+    \end{tabular}
+  };
+\end{tikzpicture}
+
+\vfill
+{\small\color{grey} December 2026. Every number in this report was measured on the machine above
+and can be regenerated with \code{bash scripts/run\_all.sh}; the raw results are in
+\code{bench/results/}.\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- 1
+\section{Why this was harder than it looks}
+
+The brief asks for a voice agent that sees: webcam video and microphone audio stream in, the
+agent keeps track of the conversation, and its spoken answer has to start less than 500\,ms after
+the user stops talking. On top of that, the user must be able to interrupt it, with generation
+and playback cancelled within 150\,ms.
+
+I built it on the laptop I actually have: a MacBook Air M1 with 8\,GB of RAM, on a home
+connection in India, with free API keys. That turned out to shape almost every decision. The
+first thing I did, before writing any of the agent, was measure each candidate component on this
+machine, and one number changed the whole design. A cloud language model answered a text prompt
+in about \ms{110}. The same model, given an image, took anywhere from 0.4 to 3.9\,s. If the image
+sits on the critical path, the 500\,ms target is out of reach before anything else is even
+counted.
+
+So the central idea of Saccade is to keep vision \emph{off} the critical path. The name comes
+from the way eyes work: we do not process every frame we see, we jump between the moments that
+carry information. Saccade does the same with the webcam. It keeps only the frames where the
+scene actually changed, describes each of them in the background while the user is still
+talking, and answers the question from that description. The image itself is sent only when the
+scene is changing at the moment the question is asked.
+
+The rest of this report explains how that plays out in each phase, and, since most of the work
+was in the details, what each benchmark run revealed and what I changed because of it.
+
+% ---------------------------------------------------------------- 2
+\section{Measuring honestly}
+
+It is easy to make a latency number look good by choosing where the clock starts. I wanted the
+strict version, so the benchmark client, not the server, does the timing.
+
+\textbf{TTFAB} runs from the \emph{true} end of the user's speech to the moment the first byte
+of answer audio reaches the client. The test questions are synthesised, so the true end is
+known: it is the last 10\,ms frame within 40\,dB of the utterance's loudest frame, and the client
+records the send time of every 20\,ms audio frame. That means the VAD's silence wait, speech
+recognition, the language model, text-to-speech and both network hops are all inside the
+number. (My first attempt used an absolute $-45$\,dBFS threshold for the end of speech. It cut
+off the soft endings of quiet voices by up to \ms{160}, which would have flattered every result,
+so I replaced it.)
+
+\textbf{Barge-in} is timed from the first voiced sample of the interruption to the client
+receiving ``duck'' (volume lowered) and ``stop'' (playback flushed and generation cancelled).
+This excludes the browser's own audio output latency, typically 10 to 40\,ms, which the live
+page reports separately.
+
+The server also writes a trace for every turn: the time of each stage, the queue and compute
+time of each worker job, the response-header time and server-side queue time reported by the
+model provider, and how late the event loop woke up. The live page, the benchmarks and this
+report all read that same trace, which is what made the diagnosis in Section~\ref{sec:journey}
+possible.
+
+The test data is synthetic on purpose: questions spoken by four Kokoro voices (different from the
+agent's own Piper voice) and a scripted 82\,s video of a desk scene with known events, plus three
+random variants. Anyone with a Mac can rerun the benchmarks and get comparable numbers.
+
+% ---------------------------------------------------------------- 3
+\section{Architecture}
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=accent,fill=white,rounded corners=2pt,align=center,minimum height=0.95cm,minimum width=2.7cm,inner sep=3pt},
+  proc/.style={box,fill=soft},
+  arr/.style={-{Stealth[length=2mm]},draw=ink,thick},
+  lab/.style={font=\scriptsize,color=grey,fill=white,inner sep=1pt}
+]
+  \node[box]  (mic)   at (0, 1.6)   {mic worklet\\16\,kHz PCM};
+  \node[box]  (cam)   at (0, 0)     {camera\\5\,fps JPEG};
+  \node[box]  (play)  at (0,-1.6)   {playback worklet\\duck / flush};
+  \node[box]  (ws)    at (3.6, 0.8) {WebSocket\\16-byte header};
+  \node[proc] (bus)   at (7.0, 0.8) {typed event bus\\bounded queues};
+  \node[box]  (vad)   at (10.4, 2.0){VAD actor\\Silero + echo gate};
+  \node[box]  (vis)   at (10.4, 0.0){vision actor\\keyframe selector};
+  \node[box]  (desc)  at (10.4,-1.6){scene describer\\background VLM};
+  \node[box]  (asr)   at (14.3, 2.6){ASR workers\\Whisper MLX $\times$2};
+  \node[proc] (agent) at (14.3, 1.0){agent\\turn state machine};
+  \node[box]  (llm)   at (14.3,-0.6){LLM client\\Groq, hedged};
+  \node[box]  (tts)   at (14.3,-2.2){TTS worker\\Piper};
+  \begin{scope}[on background layer]
+    \node[draw=grey,dashed,rounded corners,fit=(mic)(cam)(play),inner sep=7pt] (br) {};
+  \end{scope}
+  \node[font=\scriptsize,color=grey,anchor=south] at (br.north) {browser};
+
+  \draw[arr] (mic.east) -- ++(0.55,0) |- ([yshift=7pt]ws.west);
+  \draw[arr] (cam.east) -- ++(0.85,0) |- ([yshift=-7pt]ws.west);
+  \draw[arr] (ws) -- (bus);
+  \draw[arr] (bus.north) |- (vad.west);
+  \draw[arr] (bus.south) |- (vis.west);
+  \draw[arr] (vis) -- (desc);
+  \draw[arr] (vad.east) -- ++(0.6,0) |- ([yshift=5pt]agent.west);
+  \draw[arr] (desc.east) -- node[lab,below,align=center]{scene\\memory} ++(1.0,0) |- ([yshift=-5pt]agent.west);
+  \draw[arr] (agent) -- (asr);
+  \draw[arr] (agent) -- (llm);
+  \draw[arr] (llm) -- node[lab,right=2pt]{phrases} (tts);
+  \draw[arr] (tts.south) -- ++(0,-0.6) -| node[lab,pos=0.25]{100\,ms audio chunks, tagged with the turn id} (play.south);
+\end{tikzpicture}}
+\caption{Saccade's components. Arrows are events or streams; no component calls another directly.}
+\label{fig:arch}
+\end{figure}
+
+The server is a single Python \code{asyncio} process built around a typed event bus. Each
+component is an actor: it subscribes to the events it needs and publishes the events it
+produces. The WebSocket layer turns frames into \code{AudioFrame} and \code{VideoFrame} events;
+the VAD and vision actors turn those into speech and keyframe events; the agent turns speech
+events into answers. Nothing calls anything else directly, which is why the two benchmark clients
+can replace the browser without a single change on the server.
+
+A few rules held throughout:
+
+\begin{itemize}
+  \item \textbf{Every queue is bounded and has a policy.} Video drops the oldest frame, so
+        analysis can never fall behind the camera. Audio is never dropped; if the network loses
+        frames, the gap is filled with silence so the audio timeline stays exact.
+  \item \textbf{Nothing blocking runs on the event loop.} Speech recognition and synthesis live in
+        separate worker \emph{processes}. In the first benchmark run they shared a thread pool,
+        and fighting over Python's global interpreter lock made their timings swing by a factor
+        of two. A small scheduler in front of the workers serves the newest turn first and drops
+        jobs that belong to cancelled turns.
+  \item \textbf{Every turn has an id, and cancelling a turn cancels everything it started:} the
+        model's response stream (an HTTP/2 stream reset), queued synthesis jobs, and audio
+        already sent, which the browser drops by turn id. Speculative turns, barge-in and the
+        ``resume after a false interruption'' feature all reuse this one mechanism.
+\end{itemize}
+
+% ---------------------------------------------------------------- 4
+\section{What the machine told me first}
+
+Before building anything, \code{scripts/probe\_all.py} measured every candidate in its own
+process, three runs each after a warm-up. Table~\ref{tab:probe} is the result. It ruled out a
+fully local design (the best local vision model needed 1.9\,s for its first token) and it ruled
+out Kokoro for speech, even though it sounds better than Piper.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l L r L@{}}
+\toprule
+\textbf{Component} & \textbf{Option} & \textbf{Median} & \textbf{Decision}\\
+\midrule
+Network        & TCP connect to Groq and Google                 & \ms{6}            & nearby edges; distance is not the problem\\
+LLM, text      & Groq \code{qwen/qwen3.8-27b}                   & \textbf{\ms{112}} & chosen\\
+VLM, image     & same model with an image                       & 0.4 to 3.9\,s     & correct but erratic: off the critical path\\
+VLM            & Gemini 3.5 Flash-Lite                           & 0.8 to 5.1\,s     & background describer only\\
+Local VLM      & SmolVLM2 256M/500M, Qwen3-VL-2B (MLX)           & 1.9 to 4.3\,s     & too slow on an M1\\
+TTS            & Kokoro (ONNX)                                   & 1.0 to 1.2\,s     & too slow\\
+TTS            & \textbf{Piper} lessac-medium                    & \textbf{\ms{89}}  & chosen (for 1.9\,s of audio)\\
+ASR            & \textbf{Whisper base.en} (MLX)                  & \textbf{\ms{143}} & chosen, exact transcript\\
+ASR            & Parakeet TDT 0.6B, batch / streaming            & 236 / \ms{710}    & slower on this machine\\
+\bottomrule
+\end{tabularx}
+\caption{Step 0: every component measured on the target MacBook Air M1.}
+\label{tab:probe}
+\end{table}
+
+One more probe mattered later: Groq charges 1,815 input tokens for an image whether it is 224 or
+640 pixels wide, so shrinking images saves nothing there. On a free tier of roughly 7,000 input
+tokens per minute, that is three or four images a minute, total.
+
+% ---------------------------------------------------------------- 5
+\section{Phase 1: streaming ingestion and voice activity detection}
+
+\subsection{Transport}
+
+There is one WebSocket per session. Binary frames carry a 16-byte header (kind, flags, sequence
+number, client timestamp) followed by 20\,ms of 16\,kHz audio or one JPEG frame; answer audio
+comes back in 100\,ms chunks tagged with the turn id. I chose a WebSocket over WebRTC
+deliberately: the server runs on the same laptop as the browser, so WebRTC's NAT traversal and
+jitter buffers would add complexity without helping, while a plain framed protocol let me
+timestamp everything exactly. As a robustness check I dropped 3\% of audio frames and forced a
+reconnect halfway through a session. The session resumed, 96 missing frames were filled with
+silence, and every question was still answered.
+
+\subsection{VAD}
+
+Silero VAD v5 scores each 32\,ms window in about \ms{0.4}. On top of it sits a small state
+machine with separate thresholds for starting (0.5) and stopping (0.35), 320\,ms of pre-roll so
+the first syllable is not lost, and strict confirmation: a start, or a resume after a pause,
+needs 96\,ms of windows scoring at least 0.8. That last rule came from a real recording on the
+M1, where a beep right after a question used to glue the next question onto it; the recording is
+now a regression test.
+
+The VAD also drives turn-taking. After only 64\,ms of silence it emits a tentative end, and the
+agent starts working on an answer straight away. Whether the answer is actually \emph{played}
+is decided separately (Section~\ref{sec:phase3}).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Condition} & \textbf{Recall} & \textbf{False starts} & \textbf{False resumes} & \textbf{Distractors} & \textbf{Onset error} & \textbf{Endpoint}\\
+\midrule
+clean                       & 1.000 & 0 & 0 & 0/5  & \ms{13} & \ms{122}\\
+white noise, 20\,dB SNR     & 1.000 & 0 & 0 & 0/5  & \ms{6}  & \ms{101}\\
+pink noise, 10\,dB SNR      & 1.000 & 0 & 0 & 0/5  & \ms{6}  & \ms{116}\\
+sounds right after speech   & 1.000 & 0 & 0 & 0/16 & \ms{10} & \ms{128}\\
+\bottomrule
+\end{tabular}
+\caption{VAD on labelled tracks of 16 questions each (\code{bench/vad\_eval.py}). ``Endpoint'' is
+the VAD's share of TTFAB: true end of speech to the tentative end.}
+\label{tab:vad}
+\end{table}
+
+% ---------------------------------------------------------------- 6
+\section{Phase 2: dynamic visual buffering and token optimisation}
+
+\subsection{Choosing frames like an eye does}
+
+The camera sends five frames a second. Almost all of them repeat the previous one, and several
+of the rest are blurred because something is moving. The keyframe selector takes about \ms{2.4}
+per frame and works like this:
+
+\begin{itemize}
+  \item Each JPEG is decoded straight to a 64$\times$48 thumbnail. Brightness is normalised by its
+        own spread and colour by its mean, so auto-exposure and changing daylight do not look like
+        a new scene.
+  \item Change is measured as the average of the two most-changed blocks out of 48, with a small
+        shift search to ignore camera shake. My first version averaged the whole frame, and a mug
+        entering one corner barely registered.
+  \item A change has to come with motion. A large difference with no motion is lighting, not a
+        new object.
+  \item While things move, frames are buffered. When the scene settles, the \emph{sharpest}
+        frame of the settled stretch becomes the keyframe. Short transients are ignored, and a
+        scene that returns to an earlier state reuses the old keyframe instead of producing a
+        new one.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrcccc r@{}}
+\toprule
+\textbf{Method} & \textbf{Sent} & \textbf{Saved} & \textbf{Recall} & \textbf{Gesture} & \textbf{Decoys} & \textbf{Blurred} & \textbf{Image tokens}\\
+\midrule
+\textbf{Saccade}            & \textbf{11}  & \textbf{97.3\%} & \textbf{1.00} & \textbf{yes} & \textbf{0} & \textbf{0} & \textbf{22,528}\\
+Uniform, same budget        & 11  & 97.3\% & 0.60 to 0.70 & yes & 2 to 3 & 0 to 2 & 22,528\\
+One frame per second        & 82  & 80.0\% & 1.00 & yes & 51 to 56 & 11 to 16 & 167,936\\
+Every frame                 & 410 & 0\%    & 1.00 & yes & 312 & 63 & 839,680\\
+\bottomrule
+\end{tabular}
+\caption{Frame selection on the 82\,s scripted clip with 10 scene changes, a hand gesture, a
+lighting decoy and motion blur (\code{bench/vision\_eval.py}). Ranges cover the reference clip and
+three random variants; Saccade scored the same on all four.}
+\label{tab:vision}
+\end{table}
+
+On real webcam footage recorded on the M1, 165 frames produced 10 keyframes.
+
+\subsection{Answering from a description}
+
+Each keyframe is described in the background by a vision model: the objects, any visible text
+copied exactly, the person and the setting. When a question arrives, the agent usually sends
+only text: the transcript, the current description and the recent conversation, around 500
+input tokens instead of about 2,300 with an image, and a first token in roughly \ms{120}
+instead of seconds.
+
+The agent decides per turn which path to take:
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L l r@{}}
+\toprule
+\textbf{Situation} & \textbf{Path} & \textbf{Typical TTFAB}\\
+\midrule
+A description of the current scene is ready & text & 300 to \ms{450}\\
+A description is being made and will finish within 400\,ms & wait, then text & up to +\ms{400}\\
+The scene is changing right now, or there is no description & image & 0.6 to 1.2\,s\\
+The image path is chosen but this minute's token budget cannot afford an image & text, last description (flagged as possibly old) & text speed\\
+\bottomrule
+\end{tabularx}
+\caption{Per-turn routing between the fast text path and the image path.}
+\end{table}
+
+The describer prefers Gemini. Its latency of one to four seconds does not matter in the
+background, and it leaves Groq's per-minute budget for the user's questions.
+
+% ---------------------------------------------------------------- 7
+\section{Phase 3: pipelined streaming inference}
+\label{sec:phase3}
+
+\subsection{The pipeline}
+
+Every stage starts before the previous one has finished:
+
+\begin{enumerate}
+  \item At 64\,ms of silence, speech recognition starts on the whole utterance in a worker
+        process.
+  \item The transcript goes to Groq with reasoning turned off, over a connection that is already
+        open and warm, and the answer streams back token by token.
+  \item A phrase chunker cuts the first phrase short (three to six words, or up to the first
+        comma) so speech synthesis can start almost immediately. Later phrases are whole
+        sentences, which sound more natural.
+  \item Piper synthesises each phrase, and the audio is sent in 100\,ms chunks.
+\end{enumerate}
+
+Because the pipeline starts after only 64\,ms of silence, it often starts too early: people pause
+in the middle of sentences. So the audio is held back until a commit gate agrees the user has
+finished. The gate looks at how the transcript ends: \ms{250} for something that reads like a
+complete question, \ms{400} if unclear, and a full second for a trailing ``and'', ``so the'' or
+a comma. Since the answer is already synthesised and waiting, the gate usually costs nothing for
+a complete question. If the user carries on anyway, the turn is cancelled without a sound. And if
+a user keeps getting cut off mid-sentence, the gate for that session grows by a quarter each
+time, up to double, and relaxes again after clean turns.
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Run} & \textbf{p50} & \textbf{p90} & \textbf{p95} & \textbf{Mean} & \textbf{Min} & \textbf{Max} & \textbf{<\,500\,ms} & \textbf{Accuracy}\\
+\midrule
+\textbf{Final} (\code{run\_all.sh}) & \textbf{\ms{402}} & \ms{514} & \ms{647} & \ms{433} & \ms{315} & \ms{812}  & \textbf{25/30} & \textbf{30/30}\\
+Best (run 9)                        & \ms{368}          & \ms{421} & \ms{528} & \ms{405} & \ms{307} & \ms{1114} & 28/30          & 30/30\\
+\bottomrule
+\end{tabular}
+\caption{TTFAB over 30 spoken questions about the scripted scenes, measured by the client from the
+true end of speech (\code{bench/ttfab\_bench.py}).}
+\label{tab:ttfab}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\linewidth, height=4.6cm,
+  ylabel={TTFAB (ms)}, xlabel={questions, sorted},
+  ymin=250, ymax=850, xmin=0, xmax=31,
+  xtick=\empty, ytick={300,400,500,600,700,800},
+  grid=major, grid style={draw=gray!20},
+  axis lines=left, tick label style={font=\small}, label style={font=\small}
+]
+\addplot[only marks, mark=*, mark size=1.6pt, color=accent] coordinates {
+(1,315)(2,340)(3,353)(4,354)(5,354)(6,358)(7,366)(8,369)(9,386)(10,387)(11,389)(12,392)(13,398)
+(14,400)(15,402)(16,405)(17,407)(18,413)(19,415)(20,435)(21,453)(22,459)(23,471)(24,472)(25,488)
+(26,511)(27,514)(28,521)(30,812)};
+\addplot[only marks, mark=square*, mark size=2pt, color=warm] coordinates {(29,647)};
+\addplot[dashed, thick, color=ink] coordinates {(0,500)(31,500)};
+\node[font=\scriptsize,color=ink,anchor=south west] at (axis cs:0.5,505) {500\,ms target};
+\node[font=\scriptsize,color=warm,anchor=east] at (axis cs:28.6,647) {image path};
+\end{axis}
+\end{tikzpicture}
+\caption{All 30 TTFABs of the final run. Squares mark the one turn that had to send the camera
+image; the slowest turn spent most of its time in the provider's queue.}
+\label{fig:ttfab}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, width=0.95\linewidth, height=2.9cm, bar width=0.55cm,
+  xmin=0, xmax=420, ytick=\empty, axis y line=none, axis x line*=bottom,
+  xlabel={milliseconds from the true end of speech}, label style={font=\small},
+  tick label style={font=\small},
+  legend style={at={(0.5,1.05)},anchor=south,legend columns=-1,font=\scriptsize,draw=none,column sep=0.25cm},
+  enlarge y limits=0.6
+]
+\addplot[fill=accent!35,draw=accent] coordinates {(74,0)};
+\addplot[fill=accent!60,draw=accent] coordinates {(73,0)};
+\addplot[fill=warm!70,draw=warm] coordinates {(126,0)};
+\addplot[fill=warm!35,draw=warm] coordinates {(12,0)};
+\addplot[fill=good!50,draw=good] coordinates {(80,0)};
+\addplot[fill=gray!25,draw=gray] coordinates {(37,0)};
+\legend{VAD endpoint 74,ASR 73,LLM first token 126,first phrase 12,TTS 80,{send and play-out 37}}
+\end{axis}
+\end{tikzpicture}
+\caption{Where the median \ms{402} goes (final run, median of each stage).}
+\label{fig:stages}
+\end{figure}
+
+\subsection{How the number came down}
+\label{sec:journey}
+
+The first full benchmark gave a median of \ms{673} and only 15 correct answers out of 27. It took
+nine more runs to get to the final numbers, and I made a rule of not changing anything until the
+traces explained what had gone wrong. Table~\ref{tab:journey} is the honest history.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l r c c L L@{}}
+\toprule
+\textbf{Run} & \textbf{p50} & \textbf{<500} & \textbf{Acc.} & \textbf{What the traces showed} & \textbf{What I changed}\\
+\midrule
+1 & 673 & 3/27  & 15/27 & describer timeouts pushed text turns onto the image path; ASR and TTS times swung 2$\times$; rate-limit errors & worker processes; retries and fallbacks; budget-aware routing\\
+2 & 702 & n/a   & 28/30 & the first inference after a few idle seconds was 2 to 10$\times$ slower: the idle M1 clocks down & tiny keep-warm jobs while the user speaks; two ASR workers; newest-first scheduler\\
+3 & 463 & 21/30 & 30/30 & a tail of one rate-limit error and one slow first token & local token accounting; hedged requests\\
+4 & 1508 & 2/19 & 18/19 & the model's \emph{daily} token cap had run out, so 15 of 19 answers came from the slow fallback & a chain of models (limits are per model) and a circuit breaker\\
+5 & 556 & 6/30  & 30/30 & 11 slow first tokens; the hedge fired every time and never won & hedges on a separate connection\\
+6 & 493 & 17/30 & 30/30 & slow tokens down to 3, all on the network path (provider queue 50\,ms, our loop lag under 4\,ms) & images never hedged; describer moved to Gemini\\
+7 & 519 & 12/30 & 30/30 & network fine; speech recognition was now the bottleneck & shorter Whisper window\\
+8 & 376* & 16/30 & 15/16 & ``audio only'' window: 3$\times$ faster but 14 empty transcripts & sweep the window instead\\
+9 & \textbf{368} & \textbf{28/30} & \textbf{30/30} & ASR from 152 to \ms{68} at identical accuracy & 8\,s window, chosen automatically\\
+Final & 402 & 25/30 & 30/30 & two slow tokens, both in the provider's queue; one image-path turn & (after the Phase 4 changes)\\
+\bottomrule
+\end{tabularx}
+\caption{Benchmark history (p50 in ms). *Median of the answered runs only.}
+\label{tab:journey}
+\end{table}
+
+Two of these findings surprised me enough that they are worth spelling out.
+
+\paragraph{A backup request is useless on the same connection.} The standard cure for a slow
+tail is a hedged request: if the first token has not arrived after a short wait, send the same
+request again and use whichever answers first. In run~5 my hedge fired eleven times and won zero
+times, even when it went to a completely different model. The reason is that HTTP/2 sends every
+request to a host over one TCP connection. When that connection stalls, for example while a lost
+packet waits to be resent, the backup request is stuck behind the same gap. The client now keeps
+three warm connections to Groq (questions, backups and the background describer), and in the
+final run the hedge won the one time it was needed. It fires at \ms{220}, just above the normal
+120 to \ms{180} first token, or later for models that are normally slower, and it is never used
+for images, because a duplicate image would burn 1,815 tokens of the per-minute budget.
+
+\paragraph{Whisper pays for 30 seconds of audio even for a two-second question.} Its encoder
+always processes a 30\,s window. By slicing the encoder's positional embeddings it can run on a
+shorter window, which is the same idea as the \code{audio\_ctx} option in whisper.cpp. My first
+try used just the real audio plus half a second, and it was three times faster, but the decoder
+stopped early and produced empty or cut-off transcripts a third of the time. So instead of
+guessing, \code{bench/asr\_ctx\_check.py} sweeps the window over 64 questions in four noise
+conditions, and the run script picks the smallest window that matches the full window's
+accuracy:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Encoder window} & \textbf{Word error rate} & \textbf{Empty transcripts} & \textbf{Median time}\\
+\midrule
+full 30\,s                 & 1.8\%  & 0  & \ms{155}\\
+15\,s                      & 1.8\%  & 0  & \ms{85}\\
+10\,s                      & 1.8\%  & 0  & \ms{71}\\
+\textbf{8\,s (chosen)}     & \textbf{1.8\%} & \textbf{0} & \textbf{\ms{64}}\\
+6\,s                       & 2.8\%  & 1  & \ms{58}\\
+4\,s                       & 22.2\% & 13 & \ms{61}\\
+real audio + 0.5\,s        & 33.0\% & 24 & \ms{79}\\
+\bottomrule
+\end{tabular}
+\caption{Whisper base.en on the M1: encoder window against accuracy and speed.}
+\label{tab:asr}
+\end{table}
+
+Longer utterances always keep at least five seconds of silence after the speech. I learned that
+one the hard way, when a ten-second utterance with only half a second of tail came back empty
+during a barge-in run.
+
+\subsection{Living within a free tier}
+
+Groq's free tier limits each model separately, to roughly 8,000 tokens a minute and 200,000 a
+day. Run~4 hit the daily limit and showed what happens without a plan: almost every answer fell
+back to a model that took several seconds. The client now counts input tokens per model,
+remembers when a model has hit a long rate limit and skips it until it recovers, falls through
+from \code{qwen/qwen3.8-27b} to \code{openai/gpt-oss-20b}, and only uses Gemini when every Groq
+model is unavailable. One small catch with \code{gpt-oss-20b}: its hidden reasoning counts
+against the output limit, so without extra headroom it can return an empty answer.
+
+\subsection{The image path}
+
+When the scene is changing as the question is asked, the turn sends the keyframe to the vision
+model. In the benchmark that turn took \ms{647}, and in live use I saw 620 to 1,121\,ms. That is
+simply what a cloud vision model costs with an image on this connection, and it is why the
+design treats this path as the exception.
+
+% ---------------------------------------------------------------- 8
+\section{Phase 4: barge-in}
+
+\subsection{Two stages}
+
+Deciding that the user really is speaking takes evidence, but the agent should react the
+instant they start. So barge-in has two stages:
+
+\begin{enumerate}
+  \item \textbf{Duck.} On the very first voiced 32\,ms window, the browser drops the agent's
+        volume to 15\% ($-16$\,dB), which takes about \ms{2} inside the audio worklet. If the sound
+        turns out not to be speech, a click or a cough, the volume comes straight back.
+  \item \textbf{Stop.} Once speech is confirmed, the browser flushes its playback buffer, the
+        model's response stream is cancelled and queued synthesis jobs are dropped. The
+        conversation history keeps only the words the user could actually have heard, estimated
+        from how long the answer had been playing.
+\end{enumerate}
+
+\subsection{Not interrupting itself}
+
+The first barge-in run exposed two problems. Six of 22 stops took between 0.6 and 2.5\,s, and
+when the agent's own voice leaked back into the microphone at $-20$\,dB, it interrupted itself
+four times out of four. Both came from the same place. To protect against echo I had raised every
+threshold while the agent was talking, and that made short words like ``Wait, stop'' too weak to
+count as speech, while doing nothing about loud echo, which really is speech.
+
+The fix was to stop guessing about echo and measure it. The server knows exactly what the agent
+played and when: the browser stamps both the start of playback and every microphone frame with
+the same clock. So for every 20\,ms of microphone audio, the \emph{echo gate} compares the last
+64\,ms against what was played, at every delay from 0 to 300\,ms. Once it has learned the delay
+and loudness of the echo path from a few confident matches, it treats a frame as echo if it
+matches at that delay, or if it is no louder than the echo it predicts. When the user speaks,
+their voice adds energy the echo cannot explain, so they get through even while the agent is
+talking. Frames that are mostly echo are simply hidden from the VAD. With echo handled properly,
+the barge-in confirmation could be made faster: 64\,ms of speech at a score of 0.7 while the agent
+talks, against 96\,ms at 0.8 otherwise.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Gate off} & \textbf{Gate on}\\
+\midrule
+False barge-ins, own voice at $-30$ / $-20$ / $-14$\,dB & 6/6, 6/6, 6/6 & 0/6, 1/6, 1/6\\
+User interrupting over that echo: time to confirm & never (already stopped) & 65 to \ms{95} median\\
+\bottomrule
+\end{tabular}
+\caption{The echo gate offline, with the real VAD (\code{bench/echo\_gate\_eval.py}).}
+\label{tab:echo}
+\end{table}
+
+Two more details came out of the logs. If the user interrupts about a second after asking, the
+interruption used to be treated as the rest of the question, so the agent answered both at once.
+Now, while the agent is talking, speech after a pause longer than 700\,ms starts a new utterance.
+And if the ``interruption'' turns out to be nothing (an empty transcript, a cough, the agent's
+own words, or just ``okay'' or ``mm-hmm''), the agent picks its answer back up from the sentence
+it was cut off in.
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{Run 1} & \textbf{Run 2} & \textbf{Final}\\
+\midrule
+Duck received, p50 / p90                    & 22 / \ms{80}          & 23 / \ms{43}       & \textbf{29 / \ms{43}}\\
+Stop received, p50 / p90 / max              & 123 / 2163 / \ms{2483} & 66 / 123 / \ms{141} & \textbf{65 / 126 / \ms{398}}\\
+Stops under 150\,ms                         & 14/22 & 22/22 & \textbf{20/22}\\
+Audio chunks arriving after a stop          & 0     & 0     & \textbf{0}\\
+False stops, own voice at $-30$ / $-20$\,dB & 2/4, 4/4 & 0/4, 0/4 & \textbf{0/4, 1/4}\\
+``Okay'' mid-answer resumed the answer      & 6/6   & 5/6   & \textbf{6/6}\\
+\bottomrule
+\end{tabular}
+\caption{Barge-in against the real server (\code{bench/bargein\_bench.py}): 16 interruptions,
+6 backchannels and 8 echo trials per run, timed from the first voiced sample.}
+\label{tab:barge}
+\end{table}
+
+In the final run, two of the 22 stops were slow (163 and \ms{398}). In both, the word ``Wait''
+did not register as speech and the stop came on ``stop''. The duck still arrived 24 to \ms{29}
+after the first syllable, so the agent audibly reacted at once. The single false stop at
+$-20$\,dB matches the offline test; echo that loud is more than a browser's echo canceller
+normally leaves behind.
+
+% ---------------------------------------------------------------- 9
+\section{Code quality and reproducibility}
+
+\begin{itemize}
+  \item One command sets up a fresh Mac (\code{bash scripts/setup\_mac.sh}). One more reruns
+        every benchmark in this report (\code{bash scripts/run\_all.sh}) and writes a one-page
+        summary to \code{bench/results/SUMMARY.md}.
+  \item 51 unit tests cover the protocol, the event bus, the VAD state machine (including the
+        real M1 recording), the keyframe selector, turn-taking rules, the phrase chunker, the
+        agent pipeline (speculative cancellation, rate-limit retries, fallbacks, the model chain,
+        hedging on a separate connection, budget routing, the scheduler), barge-in and the echo
+        gate. A further end-to-end test drives the real page in headless Chrome with a fake
+        camera and microphone, and passes all ten of its checks.
+  \item Every setting lives in one dataclass and can be overridden with an environment variable,
+        so experiments do not need code changes. Sessions can be recorded and replayed, and every
+        turn's trace is logged.
+\end{itemize}
+
+% ---------------------------------------------------------------- 10
+\section{Limitations, and what I would do next}
+
+\begin{itemize}
+  \item \textbf{Free tiers set the tail.} The slowest answers wait in the provider's queue or on
+        the network, and the traces show it. A paid tier would also remove the per-minute budget
+        that occasionally forces an answer from a slightly old description.
+  \item \textbf{The image path costs 0.6 to 1.2\,s.} A faster local vision model, on a bigger
+        Apple chip, could answer ``what just changed'' without the cloud.
+  \item \textbf{Speech recognition is slower live than in the benchmark,} up to 400\,ms on some
+        turns, when Chrome, the camera and the GPU share an 8\,GB M1. A streaming recogniser that
+        transcribes while the user is still speaking would take it off the critical path.
+  \item \textbf{The echo gate hides echo; it does not remove it.} When the echo is as loud as the
+        user, some of the user's frames get hidden too. A proper adaptive echo canceller would
+        handle that case and also give speech recognition cleaner audio.
+  \item \textbf{Resuming after ``okay'' takes about 1.3\,s,} because the word has to be
+        transcribed first. A small acoustic backchannel classifier could decide sooner.
+\end{itemize}
+
+% ---------------------------------------------------------------- appendix
+\appendix
+\section{Reproducing the results}
+
+\begin{small}
+\begin{tabularx}{\linewidth}{@{}L l@{}}
+\toprule
+\textbf{What} & \textbf{Command}\\
+\midrule
+Set up a fresh Mac                                & \code{bash scripts/setup\_mac.sh}\\
+Run the live agent                                & \code{python -m saccade.server}\\
+Everything below, plus a summary                  & \code{bash scripts/run\_all.sh}\\
+Step-0 component probe                            & \code{python scripts/probe\_all.py}\\
+VAD on labelled tracks                            & \code{python bench/vad\_eval.py}\\
+Keyframe selection vs baselines                   & \code{python bench/vision\_eval.py}\\
+Whisper window sweep                              & \code{python bench/asr\_ctx\_check.py}\\
+TTFAB, 30 spoken questions (server running)       & \code{python bench/ttfab\_bench.py --runs 30}\\
+Echo gate, offline                                & \code{python bench/echo\_gate\_eval.py}\\
+Barge-in benchmark (server running)               & \code{python bench/bargein\_bench.py}\\
+Unit tests                                        & \code{python -m pytest -q}\\
+\bottomrule
+\end{tabularx}
+\end{small}
+
+\medskip
+Source code: \repo
+\end{document}

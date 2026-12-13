@@ -1,0 +1,276 @@
+{
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.2",
+    "chip": "Apple M1",
+    "ram_bytes": "8589934592",
+    "p_cores": "4",
+    "e_cores": "4",
+    "ram_gb": 8
+  },
+  "time": "2026-12-10 21:39:58",
+  "net": {
+    "api.groq.com": {
+      "tcp_connect_ms(~1 RTT)": {
+        "n": 5,
+        "min": 6.1,
+        "median": 6.5,
+        "mean": 6.6,
+        "max": 7.2
+      },
+      "tls_handshake_ms": {
+        "n": 5,
+        "min": 12.9,
+        "median": 18.4,
+        "mean": 18.6,
+        "max": 28.2
+      },
+      "errors": []
+    },
+    "generativelanguage.googleapis.com": {
+      "tcp_connect_ms(~1 RTT)": {
+        "n": 5,
+        "min": 5.7,
+        "median": 6.2,
+        "mean": 6.4,
+        "max": 7.7
+      },
+      "tls_handshake_ms": {
+        "n": 5,
+        "min": 10.6,
+        "median": 12.5,
+        "mean": 12.8,
+        "max": 15.5
+      },
+      "errors": []
+    }
+  },
+  "groq": {
+    "model": "qwen/qwen3.8-27b",
+    "image_bytes": 11787,
+    "warmup_ms": 409.7,
+    "warmup_status": 401,
+    "http_version": "HTTP/2",
+    "text_only": {
+      "ttfb_ms": {
+        "n": 0
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "first_phrase_ms": {
+        "n": 0
+      },
+      "total_ms": {
+        "n": 0
+      },
+      "errors": [
+        "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n",
+        "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n",
+        "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n"
+      ],
+      "sample_answer": ""
+    },
+    "with_image": {
+      "ttfb_ms": {
+        "n": 0
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "first_phrase_ms": {
+        "n": 0
+      },
+      "total_ms": {
+        "n": 0
+      },
+      "errors": [
+        "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n",
+        "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n",
+        "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n"
+      ],
+      "sample_answer": ""
+    }
+  },
+  "gemini": {
+    "gemini-3.5-flash-lite": {
+      "warmup_ms": 557.6,
+      "warmup_status": 200,
+      "http_version": "HTTP/2",
+      "thinking_config_used": {
+        "thinkingLevel": "minimal"
+      },
+      "text_only": {
+        "ttfb_ms": {
+          "n": 3,
+          "min": 1032.0,
+          "median": 1555.4,
+          "mean": 3356.3,
+          "max": 7481.5
+        },
+        "ttft_ms": {
+          "n": 3,
+          "min": 1033.1,
+          "median": 1556.6,
+          "mean": 3358.4,
+          "max": 7485.4
+        },
+        "first_phrase_ms": {
+          "n": 3,
+          "min": 1088.6,
+          "median": 1578.1,
+          "mean": 3384.3,
+          "max": 7486.1
+        },
+        "total_ms": {
+          "n": 3,
+          "min": 1092.1,
+          "median": 1584.3,
+          "mean": 3694.1,
+          "max": 8405.8
+        },
+        "errors": [],
+        "sample_answer": "Hello there! How can I help you today?"
+      },
+      "with_image": {
+        "ttfb_ms": {
+          "n": 3,
+          "min": 1153.0,
+          "median": 2816.0,
+          "mean": 5723.9,
+          "max": 13202.7
+        },
+        "ttft_ms": {
+          "n": 3,
+          "min": 1154.3,
+          "median": 2819.0,
+          "mean": 5725.7,
+          "max": 13203.7
+        },
+        "first_phrase_ms": {
+          "n": 3,
+          "min": 1154.8,
+          "median": 2819.3,
+          "mean": 5752.8,
+          "max": 13284.3
+        },
+        "total_ms": {
+          "n": 3,
+          "min": 1215.5,
+          "median": 2856.1,
+          "mean": 5788.0,
+          "max": 13292.5
+        },
+        "errors": [],
+        "sample_answer": "I see a red circle and a blue square. The text below them reads SACCADE 42."
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "warmup_ms": 137.7,
+      "warmup_status": 200,
+      "http_version": "HTTP/2",
+      "thinking_config_used": "unknown",
+      "text_only": {
+        "ttfb_ms": {
+          "n": 0
+        },
+        "ttft_ms": {
+          "n": 0
+        },
+        "first_phrase_ms": {
+          "n": 0
+        },
+        "total_ms": {
+          "n": 0
+        },
+        "errors": [
+          "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+          "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+          "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+        ],
+        "sample_answer": ""
+      },
+      "with_image": {
+        "ttfb_ms": {
+          "n": 0
+        },
+        "ttft_ms": {
+          "n": 0
+        },
+        "first_phrase_ms": {
+          "n": 0
+        },
+        "total_ms": {
+          "n": 0
+        },
+        "errors": [
+          "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+          "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+          "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+        ],
+        "sample_answer": ""
+      }
+    }
+  },
+  "tts": {
+    "onnx:kokoro-v1.0.onnx:CPU": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1227.6,
+        "median": 1244.8,
+        "mean": 1268.3,
+        "max": 1332.6
+      },
+      "audio_seconds": 1.77,
+      "phrase": "Sure, I can see a red circle.",
+      "load_ms": 756.7
+    },
+    "onnx:kokoro-v1.0.onnx:CoreML": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1274.7,
+        "median": 1284.1,
+        "mean": 1282.7,
+        "max": 1289.4
+      },
+      "audio_seconds": 1.77,
+      "phrase": "Sure, I can see a red circle.",
+      "load_ms": 6974.6
+    },
+    "onnx:kokoro-v1.0.fp16.onnx:CPU": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1036.5,
+        "median": 1049.0,
+        "mean": 1048.3,
+        "max": 1059.3
+      },
+      "audio_seconds": 1.83,
+      "phrase": "Sure, I can see a red circle.",
+      "load_ms": 943.9
+    },
+    "onnx:kokoro-v1.0.int8.onnx": {
+      "skipped": "model file not downloaded"
+    },
+    "mlx:Kokoro-82M-bf16": {
+      "skipped": "mlx-audio not installed"
+    }
+  },
+  "asr": {
+    "audio_seconds": 3.5,
+    "reference": "What colour is the object I am holding up to the camera?",
+    "parakeet:parakeet-tdt-0.6b-v2": {
+      "error": "RuntimeError('FFmpeg is not installed or not in your PATH.')"
+    },
+    "parakeet:parakeet-tdt-0.6b-v3": {
+      "error": "RuntimeError('FFmpeg is not installed or not in your PATH.')"
+    },
+    "mlx_whisper:whisper-large-v3-turbo": {
+      "error": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    "mlx_whisper:whisper-small.en-mlx": {
+      "error": "FileNotFoundError(2, 'No such file or directory')"
+    }
+  }
+}

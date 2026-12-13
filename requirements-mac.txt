@@ -1,0 +1,5 @@
+# Apple Silicon only: MLX-accelerated speech and vision models.
+parakeet-mlx>=0.8.0
+mlx-whisper>=0.4.3
+mlx-audio>=0.6.10
+mlx-vlm>=0.8.4

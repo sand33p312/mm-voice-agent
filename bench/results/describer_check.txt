@@ -1,0 +1,26 @@
+[gemini] state 0: 3/4 facts, 4541 ms
+      missing: Is there a book on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 1: 2/4 facts, 5173 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+      missing: Is there a book on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 2: 3/4 facts, 3745 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 3: 2/4 facts, 3255 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+      missing: Is there a book on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 4: 3/4 facts, 3177 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 5: 4/5 facts, 6236 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 6: 3/4 facts, 2346 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 7: 4/5 facts, 1833 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 8: 5/6 facts, 3695 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+[gemini] state 9: 4/5 facts, 6574 ms
+      missing: Is there a ball on the desk? Answer yes or no.  (truth: ['yes'])
+
+gemini: fact recall 33/45 = 73%, describe latency median 3720.4 ms (background, off the critical path)
+
+-> bench/results/describer_check.json

@@ -1,0 +1,260 @@
+{
+ "gemini": {
+  "fact_recall": 0.733,
+  "facts": "33/45",
+  "latency_ms_median": 3720.4,
+  "latency_ms_max": 6573.6,
+  "rows": [
+   {
+    "version": 0,
+    "latency_ms": 4541.0,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      true
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      false
+     ]
+    ],
+    "description": "OBJECTS: 1 large dark blue square frame, top left, near; 1 medium yellow rectangle, top centre, near; 1 vertical rectangular white window frame with central divider, top right, near; 1 small red rectangle, bottom left, near; 1 medium blue coffee mug, bottom centre, near.\nTEXT: \"BUY MILK\" top centre; \"PHYSICS\" bottom left.\nPERSON: None.\nSETTING: Interior wall and desk, grey wall top, brown desk surface bottom, flat lighting, minimalist graphic illustration style."
+   },
+   {
+    "version": 1,
+    "latency_ms": 5173.5,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      false
+     ]
+    ],
+    "description": "OBJECTS: One large blue rectangle, left top, far. One medium yellow rectangle, centre top, far. One medium grey rectangle with central vertical line, right top, far. One small red rectangle, left bottom, near. One medium blue mug, centre bottom, near. One small red circle, right bottom, near.\nTEXT: \"PHYSICS\" on red rectangle, left bottom. \"BUY MILK\" on yellow rectangle, centre top.\nPERSON: None.\nSETTING: Abstract flat graphic wall and desk, neutral lighting."
+   },
+   {
+    "version": 2,
+    "latency_ms": 3745.3,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ]
+    ],
+    "description": "OBJECTS: one large blue rectangular frame, medium, left, top, near; one yellow rectangular sticky note, medium, centre, top, near; one grey vertical double-door cabinet, medium, right, top, near; one red rectangular book, small, left, bottom, near; one blue mug, medium, centre, bottom, near; one red circle, small, right, bottom, near.\nTEXT: \"CALL MOM\" centre, top; \"PHYSICS\" left, bottom.\nPERSON: none.\nSETTING: abstract wall and desk graphic."
+   },
+   {
+    "version": 3,
+    "latency_ms": 3254.8,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      false
+     ]
+    ],
+    "description": "OBJECTS: 1 medium dark-blue rectangle (top-left, near); 1 medium yellow rectangle (top-centre, near); 1 medium grey rectangle split in two (top-right, near); 1 small dark-red rectangle (bottom-left, near); 1 medium green mug (bottom-centre, near); 1 small red circle (bottom-right, near).\nTEXT: \"PHYSICS\" on red rectangle, bottom-left; \"CALL MOM\" on yellow rectangle, top-centre.\nPERSON: None.\nSETTING: Abstract textured wall and surface, neutral lighting."
+   },
+   {
+    "version": 4,
+    "latency_ms": 3177.0,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ]
+    ],
+    "description": "OBJECTS: \n- One large blue rectangle (medium, left top, near)\n- One medium yellow rectangle (medium, centre top, near)\n- One medium grey rectangle with vertical line split (medium, right top, near)\n- One medium green mug (medium, centre bottom, near)\n- One small red circle (small, right bottom, near)\n\nTEXT: \n- \"CALL MOM\" on yellow rectangle, centre top\n\nPERSON: \n- None\n\nSETTING: \n- Flat graphic illustration of a wall and table scene, even lighting, minimalist style."
+   },
+   {
+    "version": 5,
+    "latency_ms": 6236.4,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ],
+     [
+      "What am I holding up?",
+      true
+     ]
+    ],
+    "description": "OBJECTS: One large blue rectangle on left-middle wall (far). One vertical grey framed panel on right wall (far). One medium yellow rectangle behind smartphone in center-middle (far). One small green mug right of smartphone (center-middle, near). One small red circle on right-middle table (near). One black smartphone held vertically in center (near).\nTEXT: \"CALL MOM\" on yellow rectangle, center-middle.\nPERSON: One person's arm and hand in blue sleeve holding a black smartphone vertically, bottom-center (near).\nSETTING: Room with brown table and grey walls."
+   },
+   {
+    "version": 6,
+    "latency_ms": 2346.4,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ]
+    ],
+    "description": "OBJECTS: Large dark-blue rectangle (left, top, far), yellow rectangle (centre, top, far), grey rectangle with vertical line (right, top, far), green mug (centre, bottom, near), red circle (right, bottom, near).\nTEXT: \"CALL MOM\" on yellow rectangle, centre top.\nPERSON: None.\nSETTING: Minimalist graphic illustration of a wall and desk, flat lighting, stylized."
+   },
+   {
+    "version": 7,
+    "latency_ms": 1833.1,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ],
+     [
+      "What number is on the small white card?",
+      true
+     ]
+    ],
+    "description": "OBJECTS: One blue rectangular frame (large, left, top, far), one yellow rectangular button (medium, centre, top, far), one grey vertical rectangular frame with a divider line (medium, right, top, far), one green mug (medium, centre, bottom, near), one red circle (small, right, bottom, near), one grey rectangular tag (small, left, bottom, near).\nTEXT: \"CALL MOM\" on the yellow button at top centre; \"42\" on the grey tag at bottom left.\nPERSON: None.\nSETTING: Abstract two-tone grey and brown flat illustration, even lighting, minimalist."
+   },
+   {
+    "version": 8,
+    "latency_ms": 3695.5,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ],
+     [
+      "What number is on the small white card?",
+      true
+     ],
+     [
+      "How many fingers am I holding up?",
+      true
+     ]
+    ],
+    "description": "OBJECTS: Large blue rectangle, dark grey outline, medium left, top, far. Medium yellow rectangle, dark grey outline, centre, top, far. Medium grey rectangle split in two, dark grey outline, right, top, far. Small green mug, centre, middle, near. Small red circle, right, bottom, near. Small grey rectangle, dark grey outline, left, bottom, near.\nTEXT: \"CALL MOM\" on yellow rectangle, centre, top. \"42\" on grey rectangle, left, bottom.\nPERSON: Hand, brown, bottom centre, pointing up with three fingers raised (index, middle, ring). Arm, blue sleeve, bottom centre, near.\nSETTING: Animated room interior, flat lighting, minimalist illustration style."
+   },
+   {
+    "version": 9,
+    "latency_ms": 6573.6,
+    "facts": [
+     [
+      "What colour is the mug?",
+      true
+     ],
+     [
+      "What does the yellow sticky note say?",
+      true
+     ],
+     [
+      "Is there a ball on the desk? Answer yes or no.",
+      false
+     ],
+     [
+      "Is there a book on the desk? Answer yes or no.",
+      true
+     ],
+     [
+      "What number is on the small white card?",
+      true
+     ]
+    ],
+    "description": "OBJECTS: One blue square frame, medium, left top; one yellow rectangle, medium, centre top; one grey rectangle with a vertical line, medium, right top; one green mug with a handle, medium, centre bottom; one red circle, small, right bottom; one small light-grey rectangle, bottom left.\nTEXT: \"CALL MOM\" on yellow rectangle, centre top; \"42\" on light-grey rectangle, bottom left.\nPERSON: None.\nSETTING: Abstract flat-color wall and desk setup, ambient lighting."
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "groq": [
+  {
+   "size": "text only",
+   "status": 200,
+   "prompt_tokens": 21,
+   "latency_ms": 109,
+   "jpeg_kb": 0
+  },
+  {
+   "size": 640,
+   "status": 200,
+   "prompt_tokens": 1815,
+   "latency_ms": 504,
+   "jpeg_kb": 27.0
+  },
+  {
+   "size": 448,
+   "status": 200,
+   "prompt_tokens": 1815,
+   "latency_ms": 398,
+   "jpeg_kb": 16.3
+  },
+  {
+   "size": 320,
+   "status": 200,
+   "prompt_tokens": 1815,
+   "latency_ms": 502,
+   "jpeg_kb": 8.4
+  },
+  {
+   "size": 224,
+   "status": 200,
+   "prompt_tokens": 1815,
+   "latency_ms": 520,
+   "jpeg_kb": 4.5
+  }
+ ],
+ "gemini": [
+  {
+   "media_resolution": "MEDIA_RESOLUTION_LOW",
+   "status": 200,
+   "prompt_tokens": 276,
+   "latency_ms": 4504
+  },
+  {
+   "media_resolution": "MEDIA_RESOLUTION_LOW",
+   "status": 200,
+   "prompt_tokens": 276,
+   "latency_ms": 14380
+  },
+  {
+   "media_resolution": "MEDIA_RESOLUTION_MEDIUM",
+   "status": 200,
+   "prompt_tokens": 550,
+   "latency_ms": 843
+  },
+  {
+   "media_resolution": "MEDIA_RESOLUTION_MEDIUM",
+   "status": 200,
+   "prompt_tokens": 550,
+   "latency_ms": 2006
+  },
+  {
+   "media_resolution": "default",
+   "status": 200,
+   "prompt_tokens": 1074,
+   "latency_ms": 13183
+  },
+  {
+   "media_resolution": "default",
+   "status": 200,
+   "prompt_tokens": 1074,
+   "latency_ms": 1912
+  }
+ ]
+}

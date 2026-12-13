@@ -1,0 +1,392 @@
+{
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.2",
+    "chip": "Apple M1",
+    "ram_bytes": "8589934592",
+    "p_cores": "4",
+    "e_cores": "4",
+    "ram_gb": 8
+  },
+  "time": "2026-12-10 23:00:09",
+  "assets": {
+    "image": "bench/assets/probe_image.jpg",
+    "image_bytes": 11787,
+    "question_wav": "bench/assets/probe_question_16k.wav",
+    "question_seconds": 3.52
+  },
+  "net": {
+    "api.groq.com": {
+      "tcp_connect_ms": {
+        "n": 5,
+        "min": 5.8,
+        "median": 6.3,
+        "mean": 6.7,
+        "max": 8.0
+      },
+      "tls_handshake_ms": {
+        "n": 5,
+        "min": 13.3,
+        "median": 16.2,
+        "mean": 17.1,
+        "max": 25.2
+      },
+      "errors": []
+    },
+    "generativelanguage.googleapis.com": {
+      "tcp_connect_ms": {
+        "n": 5,
+        "min": 5.9,
+        "median": 6.2,
+        "mean": 6.3,
+        "max": 6.9
+      },
+      "tls_handshake_ms": {
+        "n": 5,
+        "min": 11.7,
+        "median": 12.4,
+        "mean": 12.5,
+        "max": 13.8
+      },
+      "errors": []
+    }
+  },
+  "groq": {
+    "model": "qwen/qwen3.8-27b",
+    "warmup_ms": 335.0,
+    "warmup_status": 200,
+    "http_version": "HTTP/2",
+    "text_only": {
+      "ttft_ms": {
+        "n": 3,
+        "min": 103.8,
+        "median": 111.8,
+        "mean": 125.7,
+        "max": 161.6
+      },
+      "first_phrase_ms": {
+        "n": 3,
+        "min": 106.9,
+        "median": 115.7,
+        "mean": 129.0,
+        "max": 164.4
+      },
+      "total_ms": {
+        "n": 3,
+        "min": 106.9,
+        "median": 115.7,
+        "mean": 129.0,
+        "max": 164.4
+      },
+      "errors": [],
+      "sample_answer": "Hello!"
+    },
+    "with_image": {
+      "ttft_ms": {
+        "n": 3,
+        "min": 406.3,
+        "median": 1247.5,
+        "mean": 1835.8,
+        "max": 3853.5
+      },
+      "first_phrase_ms": {
+        "n": 3,
+        "min": 414.7,
+        "median": 1256.3,
+        "mean": 1860.4,
+        "max": 3910.3
+      },
+      "total_ms": {
+        "n": 3,
+        "min": 456.3,
+        "median": 1300.1,
+        "mean": 1925.1,
+        "max": 4018.9
+      },
+      "errors": [],
+      "sample_answer": "I see a red circle and a blue square, with the text \"SACCADE 42\" below them."
+    }
+  },
+  "gemini": {
+    "gemini-3.5-flash-lite": {
+      "warmup_ms": 190.2,
+      "warmup_status": 200,
+      "thinking_config_used": {
+        "thinkingLevel": "minimal"
+      },
+      "text_only": {
+        "ttft_ms": {
+          "n": 3,
+          "min": 773.1,
+          "median": 1075.1,
+          "mean": 2329.8,
+          "max": 5141.2
+        },
+        "first_phrase_ms": {
+          "n": 3,
+          "min": 774.6,
+          "median": 1136.8,
+          "mean": 2351.0,
+          "max": 5141.7
+        },
+        "total_ms": {
+          "n": 3,
+          "min": 776.5,
+          "median": 1142.8,
+          "mean": 2356.4,
+          "max": 5149.9
+        },
+        "errors": [],
+        "sample_answer": "Hello there! It's great to see you today."
+      },
+      "with_image": {
+        "ttft_ms": {
+          "n": 2,
+          "min": 949.2,
+          "median": 1156.7,
+          "mean": 1156.7,
+          "max": 1364.1
+        },
+        "first_phrase_ms": {
+          "n": 2,
+          "min": 949.6,
+          "median": 1273.2,
+          "mean": 1273.2,
+          "max": 1596.8
+        },
+        "total_ms": {
+          "n": 2,
+          "min": 953.1,
+          "median": 1315.3,
+          "mean": 1315.3,
+          "max": 1677.6
+        },
+        "errors": [
+          "ReadTimeout('')"
+        ],
+        "sample_answer": "I see a red circle and a blue square. The text below them reads SACCADE 42."
+      }
+    }
+  },
+  "gemini_live": {
+    "model": "gemini-3.8-live",
+    "error": "InvalidStatus(Response(status_code=404, reason_phrase='Not Found', headers=Headers([('Content-Type', 'text/html'), ('Date', 'Thu, 10 Dec 2026 17:31:55 GMT'), ('Server', 'scaffolding on HTTPServer2'), ('Content-Length', '0'), ('X-XSS-Protection', '0'), ('X-Frame-Options', 'SAMEORIGIN'), ('X-Content-T",
+    "first_audio_ms": {
+      "n": 0
+    }
+  },
+  "tts_kokoro": {
+    "kokoro-v1.0.fp16.onnx:threads=default": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1027.1,
+        "median": 1054.3,
+        "mean": 1048.7,
+        "max": 1064.8
+      },
+      "audio_seconds": 1.83
+    },
+    "kokoro-v1.0.fp16.onnx:threads=4": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1038.8,
+        "median": 1043.5,
+        "mean": 1044.0,
+        "max": 1049.7
+      },
+      "audio_seconds": 1.83
+    },
+    "kokoro-v1.0.fp16.onnx:threads=2": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1171.1,
+        "median": 1172.3,
+        "mean": 1173.4,
+        "max": 1176.8
+      },
+      "audio_seconds": 1.83
+    },
+    "kokoro-v1.0.onnx:threads=4": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 1225.2,
+        "median": 1228.6,
+        "mean": 1242.3,
+        "max": 1273.2
+      },
+      "audio_seconds": 1.77
+    },
+    "phrase": "Sure, I can see a red circle.",
+    "peak_rss_mb": 616.0
+  },
+  "tts_piper": {
+    "en_US-lessac-low": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 66.9,
+        "median": 67.0,
+        "mean": 74.2,
+        "max": 88.8
+      },
+      "audio_seconds": 1.9
+    },
+    "en_US-lessac-medium": {
+      "first_phrase_synth_ms": {
+        "n": 3,
+        "min": 83.0,
+        "median": 89.3,
+        "mean": 95.2,
+        "max": 113.3
+      },
+      "audio_seconds": 1.85
+    },
+    "peak_rss_mb": 324.0
+  },
+  "tts_kokoro_mlx": {
+    "error": "ImportError(\"Kokoro requires the optional 'misaki' package for text processing. Install it with: pip install misaki\")",
+    "trace": "t/scripts/latency_probe.py\", line 473, in synth\n    chunks = [np.asarray(r.audio) for r in model.generate(text=SHORT_PHRASE, voice=\"af_heart\", speed=1.0,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sandeep/Desktop/mm-voice-agent/.venv/lib/python3.12/site-packages/mlx_audio/tts/models/kokoro/kokoro.py\", line 304, in generate\n    pipeline = self._get_pipeline(lang_code)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sandeep/Desktop/mm-voice-agent/.venv/lib/python3.12/site-packages/mlx_audio/tts/models/kokoro/kokoro.py\", line 287, in _get_pipeline\n    self._pipelines[lang_code] = KokoroPipeline(\n                                 ^^^^^^^^^^^^^^^\n  File \"/Users/sandeep/Desktop/mm-voice-agent/.venv/lib/python3.12/site-packages/mlx_audio/tts/models/kokoro/pipeline.py\", line 147, in __init__\n    en = _get_misaki_en()\n         ^^^^^^^^^^^^^^^^\n  File \"/Users/sandeep/Desktop/mm-voice-agent/.venv/lib/python3.12/site-packages/mlx_audio/tts/models/kokoro/pipeline.py\", line 41, in _get_misaki_en\n    return _import_misaki_submodule(\"misaki.en\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sandeep/Desktop/mm-voice-agent/.venv/lib/python3.12/site-packages/mlx_audio/tts/models/kokoro/pipeline.py\", line 37, in _import_misaki_submodule\n    raise ImportError(message) from exc\nImportError: Kokoro requires the optional 'misaki' package for text processing. Install it with: pip install misaki\n"
+  },
+  "asr_parakeet": {
+    "reference": "What colour is the object I am holding up to the camera?",
+    "audio_seconds": 3.52,
+    "load_ms": 678.8,
+    "batch": {
+      "transcribe_ms": {
+        "n": 3,
+        "min": 224.5,
+        "median": 235.7,
+        "mean": 232.2,
+        "max": 236.4
+      },
+      "text": "What color is the object I am holding up to the camera?"
+    },
+    "streaming": {
+      "tail_latency_ms": {
+        "n": 3,
+        "min": 705.4,
+        "median": 710.5,
+        "mean": 731.0,
+        "max": 777.1
+      },
+      "per_chunk_ms": {
+        "n": 66,
+        "min": 550.6,
+        "median": 670.1,
+        "mean": 687.5,
+        "max": 994.5
+      },
+      "chunk_ms": 160,
+      "text": "What color is the object I can holding up to the camera?"
+    },
+    "peak_rss_mb": 684.0
+  },
+  "asr_whisper": {
+    "reference": "What colour is the object I am holding up to the camera?",
+    "whisper-base.en-mlx": {
+      "transcribe_ms": {
+        "n": 3,
+        "min": 136.2,
+        "median": 142.8,
+        "mean": 147.3,
+        "max": 162.8
+      },
+      "text": "What color is the object I am holding up to the camera?"
+    },
+    "whisper-small.en-mlx": {
+      "transcribe_ms": {
+        "n": 3,
+        "min": 575.3,
+        "median": 627.3,
+        "mean": 623.3,
+        "max": 667.2
+      },
+      "text": "What color is the object I am holding up to the camera?"
+    },
+    "peak_rss_mb": 635.0
+  },
+  "vlm_local:mlx-community/SmolVLM2-256M-Video-Instruct-mlx": {
+    "ttft_ms": {
+      "n": 3,
+      "min": 3781.3,
+      "median": 3840.7,
+      "mean": 3838.3,
+      "max": 3892.9
+    },
+    "first_phrase_ms": {
+      "n": 3,
+      "min": 3820.6,
+      "median": 3881.3,
+      "mean": 3878.3,
+      "max": 3932.9
+    },
+    "total_ms": {
+      "n": 3,
+      "min": 3848.4,
+      "median": 3909.2,
+      "mean": 3906.3,
+      "max": 3961.3
+    },
+    "errors": [],
+    "sample_answer": "A red circle and a blue square.",
+    "model": "mlx-community/SmolVLM2-256M-Video-Instruct-mlx",
+    "load_ms": 31101.6,
+    "peak_rss_mb": 695.0
+  },
+  "vlm_local:mlx-community/SmolVLM2-500M-Video-Instruct-mlx": {
+    "ttft_ms": {
+      "n": 3,
+      "min": 4283.5,
+      "median": 4306.3,
+      "mean": 4340.7,
+      "max": 4432.4
+    },
+    "first_phrase_ms": {
+      "n": 3,
+      "min": 4363.3,
+      "median": 4385.9,
+      "mean": 4420.7,
+      "max": 4512.9
+    },
+    "total_ms": {
+      "n": 3,
+      "min": 4646.9,
+      "median": 4671.5,
+      "mean": 4707.2,
+      "max": 4803.1
+    },
+    "errors": [],
+    "sample_answer": "A red circle and a blue square, with the text \"SACCADE 42\" below them.",
+    "model": "mlx-community/SmolVLM2-500M-Video-Instruct-mlx",
+    "load_ms": 60710.6,
+    "peak_rss_mb": 860.0
+  },
+  "vlm_local:mlx-community/Qwen3-VL-2B-Instruct-4bit": {
+    "ttft_ms": {
+      "n": 3,
+      "min": 1835.5,
+      "median": 1893.5,
+      "mean": 1886.3,
+      "max": 1929.8
+    },
+    "first_phrase_ms": {
+      "n": 3,
+      "min": 1989.8,
+      "median": 2009.2,
+      "mean": 2012.0,
+      "max": 2036.9
+    },
+    "total_ms": {
+      "n": 3,
+      "min": 2482.0,
+      "median": 2496.1,
+      "mean": 2561.6,
+      "max": 2706.8
+    },
+    "errors": [],
+    "sample_answer": "A red circle and a blue square, with the text \"SACCADE 42\".",
+    "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "load_ms": 110414.8,
+    "peak_rss_mb": 1082.0
+  }
+}

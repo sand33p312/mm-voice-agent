@@ -1,0 +1,14 @@
+Groq (non-streaming, max_tokens=1): input tokens and latency by image size
+   text only  HTTP 200  input tokens 21  latency 109 ms
+         640  HTTP 200  input tokens 1815  latency 504 ms
+         448  HTTP 200  input tokens 1815  latency 398 ms
+         320  HTTP 200  input tokens 1815  latency 502 ms
+         224  HTTP 200  input tokens 1815  latency 520 ms
+
+Gemini (non-streaming): input tokens and latency by media resolution
+       MEDIA_RESOLUTION_LOW  200  input tokens 276  latency 4504 ms
+       MEDIA_RESOLUTION_LOW  200  input tokens 276  latency 14380 ms
+    MEDIA_RESOLUTION_MEDIUM  200  input tokens 550  latency 843 ms
+    MEDIA_RESOLUTION_MEDIUM  200  input tokens 550  latency 2006 ms
+                    default  200  input tokens 1074  latency 13183 ms
+                    default  200  input tokens 1074  latency 1912 ms

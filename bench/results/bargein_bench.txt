@@ -1,0 +1,40 @@
+synthesising speech (30 runs, cached after the first time)...
+[ 1/30] backchannel duck   22.8 ms  stop   63.8 ms  late chunks 0  resumed=True gap 1277.4 ms
+[ 2/30] interrupt   duck   41.1 ms  stop  101.4 ms  late chunks 0  next answer=True heard='Wait stop.'
+[ 3/30] interrupt   duck   22.4 ms  stop   62.9 ms  late chunks 0  next answer=False heard='Wait stop what color is the mug?'
+[ 4/30] echo -20 dB  no stop
+[ 5/30] interrupt   duck   23.0 ms  stop   63.0 ms  late chunks 0  next answer=False heard='Wait stop, what color is the mug?'
+[ 6/30] echo -30 dB  no stop
+[ 7/30] interrupt   duck   23.6 ms  stop   45.7 ms  late chunks 0  next answer=False heard='Wait stop what color is the mug?'
+[ 8/30] interrupt   duck   33.2 ms  stop   54.3 ms  late chunks 0  next answer=True heard='Wait stop, what color is the mug?'
+[ 9/30] interrupt   duck   43.1 ms  stop   65.8 ms  late chunks 0  next answer=True heard='Wait stop, what color is the mug?'
+[10/30] interrupt   duck   23.2 ms  stop  126.1 ms  late chunks 0  next answer=True heard='Wait stop.'
+[11/30] echo -20 dB  no stop
+[12/30] echo -30 dB  no stop
+[13/30] echo -30 dB  no stop
+[14/30] interrupt   duck   28.5 ms  stop  124.1 ms  late chunks 0  next answer=True heard='Wait stop.'
+[15/30] echo -20 dB  no stop  (ducked, restored)
+[16/30] echo -30 dB  no stop
+[17/30] backchannel duck   23.4 ms  stop   63.0 ms  late chunks 0  resumed=True gap 1363.3 ms
+[18/30] interrupt   duck   31.3 ms  stop   61.8 ms  late chunks 0  next answer=True heard='Wait stop.'
+[19/30] backchannel duck   44.9 ms  stop   64.9 ms  late chunks 0  resumed=True gap 1104.8 ms
+[20/30] echo -20 dB  FALSE STOP (user started speaking over the answer)
+[21/30] backchannel duck   25.9 ms  stop   64.6 ms  late chunks 0  resumed=True gap 1958.3 ms
+[22/30] interrupt   duck   23.6 ms  stop  162.7 ms  late chunks 0  next answer=False heard='Wait stop.'
+[23/30] interrupt   duck   41.4 ms  stop   62.2 ms  late chunks 0  next answer=False heard='Wait stop, what color is the mug?'
+[24/30] backchannel duck   37.2 ms  stop   74.6 ms  late chunks 0  resumed=True gap 1012.3 ms
+[25/30] interrupt   duck   36.7 ms  stop   62.5 ms  late chunks 0  next answer=False heard='Wait stop, what color is the mug?'
+[26/30] interrupt   duck   28.9 ms  stop  397.7 ms  late chunks 0  next answer=False heard='Wait stop.'
+[27/30] backchannel duck   23.1 ms  stop   66.8 ms  late chunks 0  resumed=True gap 1352.4 ms
+[28/30] interrupt   duck   16.0 ms  stop   56.0 ms  late chunks 0  next answer=False heard='Wait stop'
+[29/30] interrupt   duck   53.7 ms  stop   67.3 ms  late chunks 0  next answer=True heard='Wait stop, what color is the mug?'
+[30/30] interrupt   duck   28.6 ms  stop  123.6 ms  late chunks 0  next answer=True heard='Wait stop.'
+
+================ barge-in (client-measured from the first voiced sample) ================
+stage 1  duck received  n=22  p50    29  p90    43  max    54  mean    31 ms
+stage 2  stop received  n=22  p50    65  p90   126  max   398  mean    92 ms
+         stop under 150 ms: 20/22   audio after stop: 0 chunks
+backchannel resumed: 6/6   resume gap n=6  p50  1315  p90  1958  max  1958  mean  1345 ms
+echo at -30 dB: false stops 0/4   withdrawn ducks 0
+echo at -20 dB: false stops 1/4   withdrawn ducks 1
+skipped runs: 0

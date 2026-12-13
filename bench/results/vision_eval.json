@@ -1,0 +1,57 @@
+{
+ "frames_total": 410,
+ "analysis_ms_per_frame": 2.42,
+ "selector_stats": {
+  "frames": 410,
+  "keyframes": 11,
+  "transients_rejected": 2,
+  "forced": 1,
+  "restored": 1
+ },
+ "results": {
+  "saccade": {
+   "frames_sent": 11,
+   "scene_recall": 1.0,
+   "captured": "10/10",
+   "gesture_caught": true,
+   "decoy_frames": 0,
+   "blurred_picks": 0,
+   "latency_s_median": 0.4,
+   "latency_s_max": 0.4,
+   "image_tokens": 22528
+  },
+  "uniform@11": {
+   "frames_sent": 11,
+   "scene_recall": 0.7,
+   "captured": "7/10",
+   "gesture_caught": true,
+   "decoy_frames": 3,
+   "blurred_picks": 0,
+   "latency_s_median": 1.0,
+   "latency_s_max": 3.2,
+   "image_tokens": 22528
+  },
+  "1 fps": {
+   "frames_sent": 82,
+   "scene_recall": 1.0,
+   "captured": "10/10",
+   "gesture_caught": true,
+   "decoy_frames": 51,
+   "blurred_picks": 16,
+   "latency_s_median": 0.4,
+   "latency_s_max": 0.8,
+   "image_tokens": 167936
+  },
+  "every frame (5 fps)": {
+   "frames_sent": 410,
+   "scene_recall": 1.0,
+   "captured": "10/10",
+   "gesture_caught": true,
+   "decoy_frames": 312,
+   "blurred_picks": 63,
+   "latency_s_median": 0.0,
+   "latency_s_max": 0.0,
+   "image_tokens": 839680
+  }
+ }
+}
