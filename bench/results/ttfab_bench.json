@@ -1,62 +1,43 @@
 {
  "runs": 30,
- "failed": 0,
+ "failed": 4,
  "summary": {
   "all": {
-   "n": 30,
-   "mean": 432.9,
-   "p50": 401.7,
-   "p90": 514.4,
-   "p95": 646.6,
-   "min": 315.0,
-   "max": 812.4,
-   "under_500": "25/30",
-   "accuracy": "30/30",
+   "n": 26,
+   "mean": 1384.6,
+   "p50": 1167.8,
+   "p90": 2401.6,
+   "p95": 3272.4,
+   "min": 385.0,
+   "max": 3628.5,
+   "under_500": "3/26",
+   "accuracy": "24/26",
    "median_stages_ms": {
-    "vad_endpoint": 73.5,
-    "asr": 73.0,
-    "llm_ttft": 126.0,
-    "first_phrase": 12.4,
-    "tts_first": 80.3,
-    "wait_commit_or_send": 0.6
+    "vad_endpoint": 71.0,
+    "asr": 61.9,
+    "llm_ttft": 817.1,
+    "first_phrase": 29.4,
+    "tts_first": 78.8,
+    "wait_commit_or_send": 0.7
    }
   },
   "text path": {
-   "n": 29,
-   "mean": 425.5,
-   "p50": 401.7,
-   "p90": 511.4,
-   "p95": 520.9,
-   "min": 315.0,
-   "max": 812.4,
-   "under_500": "25/29",
-   "accuracy": "29/29",
+   "n": 26,
+   "mean": 1384.6,
+   "p50": 1167.8,
+   "p90": 2401.6,
+   "p95": 3272.4,
+   "min": 385.0,
+   "max": 3628.5,
+   "under_500": "3/26",
+   "accuracy": "24/26",
    "median_stages_ms": {
-    "vad_endpoint": 73.5,
-    "asr": 72.5,
-    "llm_ttft": 125.9,
-    "first_phrase": 12.4,
-    "tts_first": 80.2,
-    "wait_commit_or_send": 0.6
-   }
-  },
-  "image path": {
-   "n": 1,
-   "mean": 646.6,
-   "p50": 646.6,
-   "p90": 646.6,
-   "p95": 646.6,
-   "min": 646.6,
-   "max": 646.6,
-   "under_500": "0/1",
-   "accuracy": "1/1",
-   "median_stages_ms": {
-    "vad_endpoint": 73.2,
-    "asr": 77.6,
-    "llm_ttft": 397.8,
-    "first_phrase": 12.2,
-    "tts_first": 84.4,
-    "wait_commit_or_send": 0.5
+    "vad_endpoint": 71.0,
+    "asr": 61.9,
+    "llm_ttft": 817.1,
+    "first_phrase": 29.4,
+    "tts_first": 78.8,
+    "wait_commit_or_send": 0.7
    }
   }
  },
@@ -71,569 +52,42 @@
     "asr": {
      "queue_ms": 0.1,
      "worker": 1,
-     "compute_ms": 70.4
-    },
-    "hedged": "qwen/qwen3.8-27b",
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 209.6,
-     "first_token_ms": 238.1,
-     "groq_queue_ms": 157.5,
-     "groq_prompt_ms": 30.7,
-     "groq_completion_ms": 52.1
-    },
-    "loop_lag_max_ms": 4.7,
-    "llm_loser": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "hedge"
-    },
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 114.9
-    }
-   },
-   "q": "Is there a red ball on the desk?",
-   "expected": [
-    "yes"
-   ],
-   "transcript": "Is there a red ball on the desk?",
-   "answer": "Yes, there's a small red sphere on the desk to the right.",
-   "correct": true,
-   "ttfab_client_ms": 488.4,
-   "ttfab_server_ms": 525.4,
-   "stages_ms": {
-    "vad_endpoint": 69.4,
-    "asr": 72.5,
-    "llm_ttft": 238.5,
-    "first_phrase": 25.9,
-    "tts_first": 116.3,
-    "wait_commit_or_send": 1.0
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 55.0
+     "compute_ms": 62.9
     },
     "llm": {
      "model": "qwen/qwen3.8-27b",
      "lane": "turn",
-     "headers_ms": 187.3,
-     "first_token_ms": 209.9,
-     "groq_queue_ms": 126.2,
-     "groq_prompt_ms": 23.6,
-     "groq_completion_ms": 13.4
-    },
-    "loop_lag_max_ms": 1.6,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 63.4
-    }
-   },
-   "q": "What colour is the mug?",
-   "expected": [
-    "blue"
-   ],
-   "transcript": "What color is the mug?",
-   "answer": "The mug is blue.",
-   "correct": true,
-   "ttfab_client_ms": 452.9,
-   "ttfab_server_ms": 422.4,
-   "stages_ms": {
-    "vad_endpoint": 80.5,
-    "asr": 55.9,
-    "llm_ttft": 210.2,
-    "first_phrase": 10.1,
-    "tts_first": 64.4,
-    "wait_commit_or_send": 0.6
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 68.6
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 112.6,
-     "first_token_ms": 138.1,
-     "groq_queue_ms": 64.6,
-     "groq_prompt_ms": 26.4,
-     "groq_completion_ms": 39.6
-    },
-    "loop_lag_max_ms": 1.3,
-    "tts1": {
-     "queue_ms": 0.5,
-     "worker": 0,
-     "compute_ms": 76.1
-    }
-   },
-   "q": "What does the yellow sticky note say?",
-   "expected": [
-    "buy milk"
-   ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"BUY MILK\".",
-   "correct": true,
-   "ttfab_client_ms": 399.7,
-   "ttfab_server_ms": 390.9,
-   "stages_ms": {
-    "vad_endpoint": 73.2,
-    "asr": 70.5,
-    "llm_ttft": 138.3,
-    "first_phrase": 29.3,
-    "tts_first": 77.9,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 69.7
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 107.5,
-     "first_token_ms": 125.0,
-     "groq_queue_ms": 50.4,
-     "groq_prompt_ms": 19.7,
-     "groq_completion_ms": 24.9
-    },
-    "loop_lag_max_ms": 1.1,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 108.4
-    }
-   },
-   "q": "Is there a book on the desk?",
-   "expected": [
-    "no"
-   ],
-   "transcript": "Is there a book on the desk?",
-   "answer": "No, I don't see any books on the desk.",
-   "correct": true,
-   "ttfab_client_ms": 404.7,
-   "ttfab_server_ms": 387.8,
-   "stages_ms": {
-    "vad_endpoint": 65.3,
-    "asr": 71.3,
-    "llm_ttft": 125.3,
-    "first_phrase": 14.0,
-    "tts_first": 109.7,
-    "wait_commit_or_send": 0.7
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 65.7
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 99.2,
-     "first_token_ms": 122.3,
-     "groq_queue_ms": 50.6,
-     "groq_prompt_ms": 23.7,
-     "groq_completion_ms": 13.6
-    },
-    "loop_lag_max_ms": 1.2,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 79.3
-    }
-   },
-   "q": "What does the yellow sticky note say?",
-   "expected": [
-    "call mom"
-   ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"CALL MOM.\"",
-   "correct": true,
-   "ttfab_client_ms": 365.6,
-   "ttfab_server_ms": 348.6,
-   "stages_ms": {
-    "vad_endpoint": 65.2,
-    "asr": 67.0,
-    "llm_ttft": 122.6,
-    "first_phrase": 11.7,
-    "tts_first": 80.5,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.0,
-     "worker": 0,
-     "compute_ms": 55.2
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 107.7,
-     "first_token_ms": 124.9,
+     "headers_ms": 106.3,
+     "first_token_ms": 133.3,
      "groq_queue_ms": 48.3,
-     "groq_prompt_ms": 19.5,
-     "groq_completion_ms": 9.8
-    },
-    "loop_lag_max_ms": 0.5,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 56.8
-    }
-   },
-   "q": "What colour is the mug?",
-   "expected": [
-    "green"
-   ],
-   "transcript": "What color is the mug?",
-   "answer": "It's green.",
-   "correct": true,
-   "ttfab_client_ms": 358.1,
-   "ttfab_server_ms": 311.7,
-   "stages_ms": {
-    "vad_endpoint": 64.4,
-    "asr": 55.9,
-    "llm_ttft": 125.1,
-    "first_phrase": 6.8,
-    "tts_first": 58.6,
-    "wait_commit_or_send": 0.4
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.0,
-     "worker": 1,
-     "compute_ms": 62.6
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 108.7,
-     "first_token_ms": 125.1,
-     "groq_queue_ms": 50.7,
-     "groq_prompt_ms": 20.9,
-     "groq_completion_ms": 24.9
-    },
-    "loop_lag_max_ms": 13.8,
-    "tts1": {
-     "queue_ms": 0.0,
-     "worker": 0,
-     "compute_ms": 203.0
-    }
-   },
-   "q": "Is there a book on the desk?",
-   "expected": [
-    "no"
-   ],
-   "transcript": "Is there a book on the desk?",
-   "answer": "No, I don't see a book on the desk.",
-   "correct": true,
-   "ttfab_client_ms": 511.4,
-   "ttfab_server_ms": 485.6,
-   "stages_ms": {
-    "vad_endpoint": 76.4,
-    "asr": 63.7,
-    "llm_ttft": 125.9,
-    "first_phrase": 11.5,
-    "tts_first": 205.5,
-    "wait_commit_or_send": 1.5
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 65.6
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 99.7,
-     "first_token_ms": 114.2,
-     "groq_queue_ms": 49.3,
-     "groq_prompt_ms": 17.6,
-     "groq_completion_ms": 38.1
-    },
-    "loop_lag_max_ms": 0.7,
-    "tts1": {
-     "queue_ms": 0.2,
-     "worker": 0,
-     "compute_ms": 109.7
-    }
-   },
-   "q": "Is there a red ball on the desk?",
-   "expected": [
-    "yes"
-   ],
-   "transcript": "Is there a red ball on the desk?",
-   "answer": "Yes, there's a red sphere sitting on the desk to the right of the green mug.",
-   "correct": true,
-   "ttfab_client_ms": 412.8,
-   "ttfab_server_ms": 392.0,
-   "stages_ms": {
-    "vad_endpoint": 81.3,
-    "asr": 67.4,
-    "llm_ttft": 114.5,
-    "first_phrase": 15.0,
-    "tts_first": 111.2,
-    "wait_commit_or_send": 1.2
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 74.7
-    },
-    "hedged": "qwen/qwen3.8-27b",
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 213.0,
-     "first_token_ms": 229.6,
-     "groq_queue_ms": 158.0,
-     "groq_prompt_ms": 18.9,
-     "groq_completion_ms": 11.7
-    },
-    "loop_lag_max_ms": 1.2,
-    "llm_loser": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "hedge"
-    },
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 64.5
-    }
-   },
-   "q": "What colour is the mug?",
-   "expected": [
-    "green"
-   ],
-   "transcript": "What color is the mug?",
-   "answer": "The mug is green.",
-   "correct": true,
-   "ttfab_client_ms": 458.9,
-   "ttfab_server_ms": 455.9,
-   "stages_ms": {
-    "vad_endpoint": 69.6,
-    "asr": 76.4,
-    "llm_ttft": 230.0,
-    "first_phrase": 12.4,
-    "tts_first": 65.8,
-    "wait_commit_or_send": 0.6
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 67.7
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 107.9,
-     "first_token_ms": 121.7,
-     "groq_queue_ms": 48.6,
-     "groq_prompt_ms": 17.4,
-     "groq_completion_ms": 13.5
-    },
-    "loop_lag_max_ms": 1.1,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 71.6
-    }
-   },
-   "q": "What does the yellow sticky note say?",
-   "expected": [
-    "call mom"
-   ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"CALL MOM.\"",
-   "correct": true,
-   "ttfab_client_ms": 401.7,
-   "ttfab_server_ms": 356.9,
-   "stages_ms": {
-    "vad_endpoint": 77.4,
-    "asr": 69.4,
-    "llm_ttft": 122.1,
-    "first_phrase": 13.0,
-    "tts_first": 72.9,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 79.2
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 109.9,
-     "first_token_ms": 126.9,
-     "groq_queue_ms": 48.4,
-     "groq_prompt_ms": 18.0,
-     "groq_completion_ms": 36.2
-    },
-    "loop_lag_max_ms": 1.2,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 112.4
-    }
-   },
-   "q": "Is there a red ball on the desk?",
-   "expected": [
-    "yes"
-   ],
-   "transcript": "Is there a red ball on the desk?",
-   "answer": "Yes, there's a red ball on the desk to the right of the green mug.",
-   "correct": true,
-   "ttfab_client_ms": 397.7,
-   "ttfab_server_ms": 400.8,
-   "stages_ms": {
-    "vad_endpoint": 65.0,
-    "asr": 80.7,
-    "llm_ttft": 127.3,
-    "first_phrase": 12.4,
-    "tts_first": 113.5,
-    "wait_commit_or_send": 0.8
-   },
-   "speculative_restarts": 2
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.4,
-     "worker": 1,
-     "compute_ms": 85.1
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 103.5,
-     "first_token_ms": 119.1,
-     "groq_queue_ms": 48.1,
-     "groq_prompt_ms": 18.5,
-     "groq_completion_ms": 12.1
+     "groq_prompt_ms": 29.7,
+     "groq_completion_ms": 40.1
     },
     "loop_lag_max_ms": 1.0,
     "tts1": {
-     "queue_ms": 1.3,
+     "queue_ms": 0.0,
      "worker": 0,
-     "compute_ms": 70.7
+     "compute_ms": 84.5
     }
    },
-   "q": "What colour is the mug?",
+   "q": "Is there a red ball on the desk?",
    "expected": [
-    "green"
+    "yes"
    ],
-   "transcript": "What color is the mug?",
-   "answer": "The mug is green.",
+   "transcript": "Is there a red ball on the desk?",
+   "answer": "Yes, there's a small red ball sitting on the table to the right of the blue mug.",
    "correct": true,
-   "ttfab_client_ms": 354.1,
-   "ttfab_server_ms": 361.4,
+   "ttfab_client_ms": 392.4,
+   "ttfab_server_ms": 381.6,
    "stages_ms": {
-    "vad_endpoint": 69.0,
-    "asr": 86.8,
-    "llm_ttft": 119.4,
-    "first_phrase": 11.6,
-    "tts_first": 73.0,
-    "wait_commit_or_send": 0.4
+    "vad_endpoint": 80.9,
+    "asr": 64.1,
+    "llm_ttft": 133.6,
+    "first_phrase": 15.3,
+    "tts_first": 85.6,
+    "wait_commit_or_send": 1.1
    },
-   "speculative_restarts": 1
+   "speculative_restarts": 0
   },
   {
    "ok": true,
@@ -644,23 +98,23 @@
    "detail": {
     "asr": {
      "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 74.8
+     "worker": 1,
+     "compute_ms": 53.3
     },
     "llm": {
      "model": "qwen/qwen3.8-27b",
      "lane": "turn",
-     "headers_ms": 91.4,
-     "first_token_ms": 108.4,
-     "groq_queue_ms": 46.2,
-     "groq_prompt_ms": 18.9,
-     "groq_completion_ms": 9.8
+     "headers_ms": 104.5,
+     "first_token_ms": 141.5,
+     "groq_queue_ms": 51.8,
+     "groq_prompt_ms": 39.2,
+     "groq_completion_ms": 27.6
     },
     "loop_lag_max_ms": 0.4,
     "tts1": {
      "queue_ms": 0.2,
      "worker": 0,
-     "compute_ms": 65.2
+     "compute_ms": 52.6
     }
    },
    "q": "What colour is the mug?",
@@ -670,14 +124,161 @@
    "transcript": "What color is the mug?",
    "answer": "It's blue.",
    "correct": true,
-   "ttfab_client_ms": 352.9,
-   "ttfab_server_ms": 342.3,
+   "ttfab_client_ms": 385.0,
+   "ttfab_server_ms": 338.4,
    "stages_ms": {
-    "vad_endpoint": 81.0,
-    "asr": 76.6,
-    "llm_ttft": 108.8,
-    "first_phrase": 8.2,
-    "tts_first": 66.6,
+    "vad_endpoint": 64.4,
+    "asr": 54.0,
+    "llm_ttft": 141.8,
+    "first_phrase": 23.4,
+    "tts_first": 53.8,
+    "wait_commit_or_send": 0.5
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "groq:qwen/qwen3.8-27b",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 59.7
+    },
+    "llm": {
+     "model": "qwen/qwen3.8-27b",
+     "lane": "turn",
+     "headers_ms": 117.3,
+     "first_token_ms": 144.8,
+     "groq_queue_ms": 51.9,
+     "groq_prompt_ms": 40.2,
+     "groq_completion_ms": 40.3
+    },
+    "loop_lag_max_ms": 0.4,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 89.6
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "buy milk"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "It says \"BUY MILK\" in black capital letters.",
+   "correct": true,
+   "ttfab_client_ms": 428.3,
+   "ttfab_server_ms": 403.6,
+   "stages_ms": {
+    "vad_endpoint": 76.5,
+    "asr": 60.6,
+    "llm_ttft": 145.1,
+    "first_phrase": 29.3,
+    "tts_first": 90.6,
+    "wait_commit_or_send": 0.7
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "groq:openai/gpt-oss-20b",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 64.9
+    },
+    "hedged": "openai/gpt-oss-20b",
+    "llm": {
+     "model": "openai/gpt-oss-20b",
+     "lane": "hedge",
+     "headers_ms": 103.4,
+     "first_token_ms": 134.1,
+     "groq_queue_ms": 47.9,
+     "groq_prompt_ms": 21.2,
+     "groq_completion_ms": 25.0
+    },
+    "hedge_won": true,
+    "loop_lag_max_ms": 0.5,
+    "llm_loser": {
+     "model": "openai/gpt-oss-20b",
+     "lane": "turn"
+    },
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 75.6
+    }
+   },
+   "q": "Is there a book on the desk?",
+   "expected": [
+    "no"
+   ],
+   "transcript": "Is there a book on the desk?",
+   "answer": "I don\u2019t see a book on the desk.",
+   "correct": false,
+   "ttfab_client_ms": 587.9,
+   "ttfab_server_ms": 570.8,
+   "stages_ms": {
+    "vad_endpoint": 65.0,
+    "asr": 66.2,
+    "llm_ttft": 355.4,
+    "first_phrase": 5.7,
+    "tts_first": 76.6,
+    "wait_commit_or_send": 0.9
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "groq:openai/gpt-oss-20b",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 61.1
+    },
+    "llm": {
+     "model": "openai/gpt-oss-20b",
+     "lane": "turn",
+     "headers_ms": 512.6,
+     "first_token_ms": 513.7,
+     "groq_queue_ms": 371.7,
+     "groq_prompt_ms": 19.1,
+     "groq_completion_ms": 23.0
+    },
+    "loop_lag_max_ms": 1.2,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 49.0
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "call mom"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "CALL MOM.",
+   "correct": true,
+   "ttfab_client_ms": 712.0,
+   "ttfab_server_ms": 695.1,
+   "stages_ms": {
+    "vad_endpoint": 65.0,
+    "asr": 62.0,
+    "llm_ttft": 514.0,
+    "first_phrase": 2.7,
+    "tts_first": 49.9,
     "wait_commit_or_send": 0.4
    },
    "speculative_restarts": 0
@@ -686,506 +287,20 @@
    "ok": true,
    "kind": "text",
    "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 63.3
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 116.3,
-     "first_token_ms": 138.7,
-     "groq_queue_ms": 58.0,
-     "groq_prompt_ms": 24.1,
-     "groq_completion_ms": 139.7
-    },
-    "loop_lag_max_ms": 1.2,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 105.8
-    }
-   },
-   "q": "Is there a book on the desk?",
-   "expected": [
-    "yes"
-   ],
-   "transcript": "Is there a book on the desk?",
-   "answer": "Yes, there's a red book on the desk with \"PHYSICS\" written on it.",
-   "correct": true,
-   "ttfab_client_ms": 471.8,
-   "ttfab_server_ms": 436.8,
-   "stages_ms": {
-    "vad_endpoint": 77.4,
-    "asr": 64.8,
-    "llm_ttft": 138.9,
-    "first_phrase": 46.7,
-    "tts_first": 107.0,
-    "wait_commit_or_send": 0.7
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 76.5
-    },
-    "hedged": "qwen/qwen3.8-27b",
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "hedge",
-     "headers_ms": 238.5,
-     "first_token_ms": 250.4,
-     "groq_queue_ms": 170.3,
-     "groq_prompt_ms": 30.2,
-     "groq_completion_ms": 301.2
-    },
-    "hedge_won": true,
-    "loop_lag_max_ms": 2.8,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 116.2
-    },
-    "llm_loser": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn"
-    }
-   },
-   "q": "Is there a red ball on the desk?",
-   "expected": [
-    "no"
-   ],
-   "transcript": "Is there a red ball on the desk?",
-   "answer": "No, there's no red ball on the desk. I see a red book with \"PHYSICS\" on it, a blue mug, and a couple of sticky notes, but no balls.",
-   "correct": true,
-   "ttfab_client_ms": 812.4,
-   "ttfab_server_ms": 807.6,
-   "stages_ms": {
-    "vad_endpoint": 77.4,
-    "asr": 78.2,
-    "llm_ttft": 476.8,
-    "first_phrase": 55.5,
-    "tts_first": 117.6,
-    "wait_commit_or_send": 0.8
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "image",
-   "path_reason": "description pending",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 75.2
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 248.3,
-     "first_token_ms": 397.5,
-     "groq_queue_ms": 190.8,
-     "groq_prompt_ms": 153.2,
-     "groq_completion_ms": 13.5
-    },
-    "loop_lag_max_ms": 1.2,
-    "tts1": {
-     "queue_ms": 0.2,
-     "worker": 0,
-     "compute_ms": 83.1
-    }
-   },
-   "q": "What does the yellow sticky note say?",
-   "expected": [
-    "call mom"
-   ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \u201cCall Mom.\u201d",
-   "correct": true,
-   "ttfab_client_ms": 646.6,
-   "ttfab_server_ms": 647.9,
-   "stages_ms": {
-    "vad_endpoint": 73.2,
-    "asr": 77.6,
-    "llm_ttft": 397.8,
-    "first_phrase": 12.2,
-    "tts_first": 84.4,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 78.6
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 110.8,
-     "first_token_ms": 134.3,
-     "groq_queue_ms": 54.8,
-     "groq_prompt_ms": 25.2,
-     "groq_completion_ms": 45.2
-    },
-    "loop_lag_max_ms": 1.2,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 101.9
-    }
-   },
-   "q": "Is there a book on the desk?",
-   "expected": [
-    "no"
-   ],
-   "transcript": "Is there a book on the desk?",
-   "answer": "No, I don't see a book on the desk.",
-   "correct": true,
-   "ttfab_client_ms": 471.2,
-   "ttfab_server_ms": 430.2,
-   "stages_ms": {
-    "vad_endpoint": 81.1,
-    "asr": 80.1,
-    "llm_ttft": 134.6,
-    "first_phrase": 29.0,
-    "tts_first": 103.1,
-    "wait_commit_or_send": 0.8
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.0,
-     "worker": 1,
-     "compute_ms": 46.7
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 103.3,
-     "first_token_ms": 118.4,
-     "groq_queue_ms": 48.5,
-     "groq_prompt_ms": 18.1,
-     "groq_completion_ms": 11.6
-    },
-    "loop_lag_max_ms": 1.1,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 76.9
-    }
-   },
-   "q": "What colour is the mug?",
-   "expected": [
-    "green"
-   ],
-   "transcript": "What color is the mug?",
-   "answer": "The mug is green.",
-   "correct": true,
-   "ttfab_client_ms": 387.4,
-   "ttfab_server_ms": 336.7,
-   "stages_ms": {
-    "vad_endpoint": 80.4,
-    "asr": 47.5,
-    "llm_ttft": 118.6,
-    "first_phrase": 10.9,
-    "tts_first": 78.2,
-    "wait_commit_or_send": 0.7
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
+   "path_reason": "image over free-tier budget: last description (may be outdated)",
+   "llm_backend": "gemini (groq unavailable)",
    "detail": {
     "asr": {
      "queue_ms": 0.0,
      "worker": 0,
-     "compute_ms": 196.3
+     "compute_ms": 52.4
     },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 94.2,
-     "first_token_ms": 114.2,
-     "groq_queue_ms": 50.2,
-     "groq_prompt_ms": 21.9,
-     "groq_completion_ms": 25.0
-    },
-    "loop_lag_max_ms": 0.2,
+    "groq_error": "LLMError('groq HTTP 429 (openai/gpt-oss-20b): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9gfw425exta97pt5act",
+    "loop_lag_max_ms": 1.5,
     "tts1": {
      "queue_ms": 0.1,
      "worker": 0,
-     "compute_ms": 88.0
-    }
-   },
-   "q": "Is there a book on the desk?",
-   "expected": [
-    "no"
-   ],
-   "transcript": "Is there a book on the desk?",
-   "answer": "No, I don't see a book on the desk.",
-   "correct": true,
-   "ttfab_client_ms": 520.9,
-   "ttfab_server_ms": 491.7,
-   "stages_ms": {
-    "vad_endpoint": 73.1,
-    "asr": 198.2,
-    "llm_ttft": 114.4,
-    "first_phrase": 14.7,
-    "tts_first": 89.5,
-    "wait_commit_or_send": 0.8
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 80.8
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 103.6,
-     "first_token_ms": 120.7,
-     "groq_queue_ms": 48.7,
-     "groq_prompt_ms": 19.6,
-     "groq_completion_ms": 13.5
-    },
-    "loop_lag_max_ms": 2.8,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 79.0
-    }
-   },
-   "q": "What does the yellow sticky note say?",
-   "expected": [
-    "call mom"
-   ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"Call Mom.\"",
-   "correct": true,
-   "ttfab_client_ms": 369.2,
-   "ttfab_server_ms": 362.4,
-   "stages_ms": {
-    "vad_endpoint": 65.1,
-    "asr": 83.2,
-    "llm_ttft": 121.1,
-    "first_phrase": 11.0,
-    "tts_first": 80.2,
-    "wait_commit_or_send": 0.6
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.0,
-     "worker": 1,
-     "compute_ms": 62.1
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 111.2,
-     "first_token_ms": 137.2,
-     "groq_queue_ms": 57.5,
-     "groq_prompt_ms": 26.7,
-     "groq_completion_ms": 30.9
-    },
-    "loop_lag_max_ms": 0.9,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 54.9
-    }
-   },
-   "q": "What number is on the small white card?",
-   "expected": [
-    "42",
-    "forty-two",
-    "forty two"
-   ],
-   "transcript": "What number is on the small white card?",
-   "answer": "42.",
-   "correct": true,
-   "ttfab_client_ms": 391.8,
-   "ttfab_server_ms": 357.1,
-   "stages_ms": {
-    "vad_endpoint": 76.7,
-    "asr": 63.1,
-    "llm_ttft": 137.5,
-    "first_phrase": 22.1,
-    "tts_first": 56.5,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 72.7
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 110.5,
-     "first_token_ms": 128.3,
-     "groq_queue_ms": 50.3,
-     "groq_prompt_ms": 21.5,
-     "groq_completion_ms": 42.2
-    },
-    "loop_lag_max_ms": 1.2,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 100.5
-    }
-   },
-   "q": "Is there a book on the desk?",
-   "expected": [
-    "yes"
-   ],
-   "transcript": "Is there a book on the desk?",
-   "answer": "Yeah, there's a red book on the desk with \"PHYSICS\" written on it.",
-   "correct": true,
-   "ttfab_client_ms": 434.8,
-   "ttfab_server_ms": 403.9,
-   "stages_ms": {
-    "vad_endpoint": 81.2,
-    "asr": 74.3,
-    "llm_ttft": 128.7,
-    "first_phrase": 16.0,
-    "tts_first": 101.7,
-    "wait_commit_or_send": 0.8
-   },
-   "speculative_restarts": 0
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 75.2
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 106.0,
-     "first_token_ms": 121.8,
-     "groq_queue_ms": 50.7,
-     "groq_prompt_ms": 18.8,
-     "groq_completion_ms": 15.2
-    },
-    "loop_lag_max_ms": 0.8,
-    "tts1": {
-     "queue_ms": 0.2,
-     "worker": 0,
-     "compute_ms": 87.7
-    }
-   },
-   "q": "What does the yellow sticky note say?",
-   "expected": [
-    "call mom"
-   ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"CALL MOM\".",
-   "correct": true,
-   "ttfab_client_ms": 386.5,
-   "ttfab_server_ms": 369.4,
-   "stages_ms": {
-    "vad_endpoint": 65.3,
-    "asr": 77.4,
-    "llm_ttft": 122.3,
-    "first_phrase": 13.5,
-    "tts_first": 89.0,
-    "wait_commit_or_send": 0.8
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 54.4
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 103.2,
-     "first_token_ms": 119.3,
-     "groq_queue_ms": 48.7,
-     "groq_prompt_ms": 19.2,
-     "groq_completion_ms": 9.7
-    },
-    "loop_lag_max_ms": 2.5,
-    "tts1": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 68.5
+     "compute_ms": 53.0
     }
    },
    "q": "What colour is the mug?",
@@ -1195,63 +310,15 @@
    "transcript": "What color is the mug?",
    "answer": "It's green.",
    "correct": true,
-   "ttfab_client_ms": 315.0,
-   "ttfab_server_ms": 334.4,
+   "ttfab_client_ms": 3628.5,
+   "ttfab_server_ms": 3581.9,
    "stages_ms": {
-    "vad_endpoint": 80.5,
-    "asr": 55.4,
-    "llm_ttft": 119.6,
-    "first_phrase": 8.1,
-    "tts_first": 69.7,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 71.9
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 109.1,
-     "first_token_ms": 127.3,
-     "groq_queue_ms": 52.0,
-     "groq_prompt_ms": 20.7,
-     "groq_completion_ms": 5.9
-    },
-    "loop_lag_max_ms": 0.9,
-    "tts1": {
-     "queue_ms": 0.4,
-     "worker": 0,
-     "compute_ms": 49.9
-    }
-   },
-   "q": "How many fingers am I holding up?",
-   "expected": [
-    "3",
-    "three"
-   ],
-   "transcript": "How many fingers am I holding up?",
-   "answer": "Three.",
-   "correct": true,
-   "ttfab_client_ms": 340.3,
-   "ttfab_server_ms": 331.3,
-   "stages_ms": {
-    "vad_endpoint": 73.5,
-    "asr": 73.6,
-    "llm_ttft": 127.7,
-    "first_phrase": 3.9,
-    "tts_first": 51.3,
-    "wait_commit_or_send": 0.3
+    "vad_endpoint": 64.3,
+    "asr": 53.0,
+    "llm_ttft": 3399.8,
+    "first_phrase": 10.2,
+    "tts_first": 53.9,
+    "wait_commit_or_send": 0.4
    },
    "speculative_restarts": 0
   },
@@ -1260,32 +327,97 @@
    "kind": "text",
    "path": "text",
    "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
+   "llm_backend": "gemini (groq unavailable)",
    "detail": {
     "asr": {
      "queue_ms": 0.1,
      "worker": 1,
-     "compute_ms": 57.8
+     "compute_ms": 60.3
     },
-    "hedged": "qwen/qwen3.8-27b",
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 265.0,
-     "first_token_ms": 281.9,
-     "groq_queue_ms": 204.5,
-     "groq_prompt_ms": 20.7,
-     "groq_completion_ms": 11.7
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.1,
+    "tts1": {
+     "queue_ms": 0.3,
+     "worker": 0,
+     "compute_ms": 94.3
+    }
+   },
+   "q": "Is there a book on the desk?",
+   "expected": [
+    "no"
+   ],
+   "transcript": "Is there a book on the desk?",
+   "answer": "I don't see a book there, just a green mug and a red sphere.",
+   "correct": true,
+   "ttfab_client_ms": 1005.7,
+   "ttfab_server_ms": 980.8,
+   "stages_ms": {
+    "vad_endpoint": 77.0,
+    "asr": 61.5,
+    "llm_ttft": 700.6,
+    "first_phrase": 44.1,
+    "tts_first": 95.6,
+    "wait_commit_or_send": 0.9
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 63.7
     },
-    "loop_lag_max_ms": 0.7,
-    "llm_loser": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "hedge"
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.2,
+    "tts1": {
+     "queue_ms": 0.2,
+     "worker": 0,
+     "compute_ms": 88.6
+    }
+   },
+   "q": "Is there a red ball on the desk?",
+   "expected": [
+    "yes"
+   ],
+   "transcript": "Is there a red ball on the desk?",
+   "answer": "Yes, there is one right on the right.",
+   "correct": true,
+   "ttfab_client_ms": 2276.2,
+   "ttfab_server_ms": 2255.4,
+   "stages_ms": {
+    "vad_endpoint": 81.1,
+    "asr": 65.2,
+    "llm_ttft": 2016.2,
+    "first_phrase": 1.4,
+    "tts_first": 89.7,
+    "wait_commit_or_send": 0.8
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "image over free-tier budget: last description (may be outdated)",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.0,
+     "worker": 0,
+     "compute_ms": 58.4
     },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.1,
     "tts1": {
      "queue_ms": 0.1,
      "worker": 0,
-     "compute_ms": 71.1
+     "compute_ms": 48.2
     }
    },
    "q": "What colour is the mug?",
@@ -1293,16 +425,346 @@
     "green"
    ],
    "transcript": "What color is the mug?",
-   "answer": "The mug is green.",
+   "answer": "It's green.",
    "correct": true,
-   "ttfab_client_ms": 514.4,
-   "ttfab_server_ms": 487.8,
+   "ttfab_client_ms": 2551.8,
+   "ttfab_server_ms": 2565.3,
    "stages_ms": {
     "vad_endpoint": 64.5,
-    "asr": 58.7,
-    "llm_ttft": 282.3,
-    "first_phrase": 8.9,
-    "tts_first": 72.2,
+    "asr": 59.3,
+    "llm_ttft": 824.5,
+    "first_phrase": 1566.7,
+    "tts_first": 49.2,
+    "wait_commit_or_send": 0.4
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 56.2
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.8,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 74.7
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "call mom"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "It says call mom on it.",
+   "correct": true,
+   "ttfab_client_ms": 1167.8,
+   "ttfab_server_ms": 1131.1,
+   "stages_ms": {
+    "vad_endpoint": 64.8,
+    "asr": 57.2,
+    "llm_ttft": 921.5,
+    "first_phrase": 10.3,
+    "tts_first": 75.6,
+    "wait_commit_or_send": 0.7
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": false,
+   "case": "Is there a red ball on the desk?",
+   "kind": "text",
+   "error": "no answer (heard: ['Is there a way to', 'Is there a red?', 'Is there a red ball on the desk?'], stops: ['user kept talking (speculative turn dropped, nothing played)', 'user resumed while the answer was playing'])"
+  },
+  {
+   "ok": false,
+   "case": "What colour is the mug?",
+   "kind": "text",
+   "error": "no answer (heard: ['What color?', 'What color is the mug?'], stops: ['user started speaking over the answer', 'user kept talking (speculative turn dropped, nothing played)'])"
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 58.8
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.2,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 69.8
+    }
+   },
+   "q": "What colour is the mug?",
+   "expected": [
+    "blue"
+   ],
+   "transcript": "What color is the mug?",
+   "answer": "That mug is blue.",
+   "correct": true,
+   "ttfab_client_ms": 985.8,
+   "ttfab_server_ms": 990.9,
+   "stages_ms": {
+    "vad_endpoint": 77.1,
+    "asr": 60.1,
+    "llm_ttft": 743.3,
+    "first_phrase": 38.0,
+    "tts_first": 70.8,
+    "wait_commit_or_send": 0.6
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 61.7
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.3,
+    "tts1": {
+     "queue_ms": 0.3,
+     "worker": 0,
+     "compute_ms": 79.6
+    }
+   },
+   "q": "Is there a book on the desk?",
+   "expected": [
+    "yes"
+   ],
+   "transcript": "Is there a book on the desk?",
+   "answer": "Yes, there is a red one at the bottom left.",
+   "correct": true,
+   "ttfab_client_ms": 2176.2,
+   "ttfab_server_ms": 2157.1,
+   "stages_ms": {
+    "vad_endpoint": 73.6,
+    "asr": 63.0,
+    "llm_ttft": 1862.6,
+    "first_phrase": 75.1,
+    "tts_first": 80.9,
+    "wait_commit_or_send": 0.8
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 62.8
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.6,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 97.8
+    }
+   },
+   "q": "Is there a red ball on the desk?",
+   "expected": [
+    "no"
+   ],
+   "transcript": "Is there a red ball on the desk?",
+   "answer": "No, there's a red book instead.",
+   "correct": true,
+   "ttfab_client_ms": 1257.0,
+   "ttfab_server_ms": 1268.3,
+   "stages_ms": {
+    "vad_endpoint": 73.0,
+    "asr": 64.1,
+    "llm_ttft": 978.5,
+    "first_phrase": 52.0,
+    "tts_first": 98.7,
+    "wait_commit_or_send": 0.9
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 59.6
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.5,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 62.4
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "call mom"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "It says call mom.",
+   "correct": true,
+   "ttfab_client_ms": 1350.8,
+   "ttfab_server_ms": 1359.9,
+   "stages_ms": {
+    "vad_endpoint": 81.2,
+    "asr": 61.1,
+    "llm_ttft": 1149.4,
+    "first_phrase": 3.4,
+    "tts_first": 63.3,
+    "wait_commit_or_send": 0.5
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 60.7
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.2,
+    "tts1": {
+     "queue_ms": 0.2,
+     "worker": 0,
+     "compute_ms": 81.5
+    }
+   },
+   "q": "Is there a book on the desk?",
+   "expected": [
+    "no"
+   ],
+   "transcript": "Is there a book on the desk?",
+   "answer": "I don't see any books on the desk.",
+   "correct": true,
+   "ttfab_client_ms": 973.5,
+   "ttfab_server_ms": 932.6,
+   "stages_ms": {
+    "vad_endpoint": 81.1,
+    "asr": 62.1,
+    "llm_ttft": 704.4,
+    "first_phrase": 0.8,
+    "tts_first": 82.5,
+    "wait_commit_or_send": 0.7
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": false,
+   "case": "What colour is the mug?",
+   "kind": "text",
+   "error": "no answer (heard: ['What color is the mug?'], stops: [])"
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 61.0
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.2,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 85.0
+    }
+   },
+   "q": "Is there a book on the desk?",
+   "expected": [
+    "no"
+   ],
+   "transcript": "Is there a book on the desk?",
+   "answer": "I don't see any books here.",
+   "correct": true,
+   "ttfab_client_ms": 1111.5,
+   "ttfab_server_ms": 1074.8,
+   "stages_ms": {
+    "vad_endpoint": 64.9,
+    "asr": 62.1,
+    "llm_ttft": 809.8,
+    "first_phrase": 50.1,
+    "tts_first": 86.1,
+    "wait_commit_or_send": 0.8
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 61.8
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.2,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 65.4
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "call mom"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "It says call mom.",
+   "correct": true,
+   "ttfab_client_ms": 713.1,
+   "ttfab_server_ms": 729.6,
+   "stages_ms": {
+    "vad_endpoint": 69.0,
+    "asr": 62.9,
+    "llm_ttft": 500.2,
+    "first_phrase": 29.5,
+    "tts_first": 66.3,
     "wait_commit_or_send": 0.6
    },
    "speculative_restarts": 0
@@ -1312,45 +774,39 @@
    "kind": "text",
    "path": "text",
    "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
+   "llm_backend": "gemini (groq unavailable)",
    "detail": {
     "asr": {
-     "queue_ms": 0.1,
-     "worker": 1,
-     "compute_ms": 79.8
+     "queue_ms": 0.0,
+     "worker": 0,
+     "compute_ms": 51.6
     },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 109.7,
-     "first_token_ms": 125.6,
-     "groq_queue_ms": 48.2,
-     "groq_prompt_ms": 20.6,
-     "groq_completion_ms": 15.5
-    },
-    "loop_lag_max_ms": 0.5,
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.1,
     "tts1": {
      "queue_ms": 0.2,
      "worker": 0,
-     "compute_ms": 83.0
+     "compute_ms": 88.1
     }
    },
-   "q": "What does the yellow sticky note say?",
+   "q": "What number is on the small white card?",
    "expected": [
-    "call mom"
+    "42",
+    "forty-two",
+    "forty two"
    ],
-   "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"CALL MOM\".",
+   "transcript": "What number is on the small white card?",
+   "answer": "That white card has the number forty-two on it.",
    "correct": true,
-   "ttfab_client_ms": 389.0,
-   "ttfab_server_ms": 384.3,
+   "ttfab_client_ms": 1267.3,
+   "ttfab_server_ms": 1224.3,
    "stages_ms": {
-    "vad_endpoint": 77.0,
-    "asr": 81.4,
-    "llm_ttft": 126.0,
-    "first_phrase": 13.8,
-    "tts_first": 84.2,
-    "wait_commit_or_send": 0.5
+    "vad_endpoint": 68.8,
+    "asr": 52.4,
+    "llm_ttft": 1010.8,
+    "first_phrase": 1.6,
+    "tts_first": 89.2,
+    "wait_commit_or_send": 0.8
    },
    "speculative_restarts": 0
   },
@@ -1359,91 +815,36 @@
    "kind": "text",
    "path": "text",
    "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
+   "llm_backend": "gemini (groq unavailable)",
    "detail": {
     "asr": {
      "queue_ms": 0.1,
      "worker": 0,
-     "compute_ms": 67.4
+     "compute_ms": 60.5
     },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 102.4,
-     "first_token_ms": 118.4,
-     "groq_queue_ms": 47.1,
-     "groq_prompt_ms": 18.4,
-     "groq_completion_ms": 11.7
-    },
-    "loop_lag_max_ms": 0.8,
-    "tts1": {
-     "queue_ms": 0.3,
-     "worker": 0,
-     "compute_ms": 71.0
-    }
-   },
-   "q": "What colour is the mug?",
-   "expected": [
-    "green"
-   ],
-   "transcript": "What color is the mug?",
-   "answer": "The mug is green.",
-   "correct": true,
-   "ttfab_client_ms": 353.5,
-   "ttfab_server_ms": 352.6,
-   "stages_ms": {
-    "vad_endpoint": 81.1,
-    "asr": 68.8,
-    "llm_ttft": 118.7,
-    "first_phrase": 10.3,
-    "tts_first": 72.2,
-    "wait_commit_or_send": 0.5
-   },
-   "speculative_restarts": 1
-  },
-  {
-   "ok": true,
-   "kind": "text",
-   "path": "text",
-   "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
-   "detail": {
-    "asr": {
-     "queue_ms": 0.1,
-     "worker": 0,
-     "compute_ms": 77.8
-    },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 136.9,
-     "first_token_ms": 140.9,
-     "groq_queue_ms": 50.5,
-     "groq_prompt_ms": 18.1,
-     "groq_completion_ms": 36.5
-    },
-    "loop_lag_max_ms": 0.9,
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.6,
     "tts1": {
      "queue_ms": 0.1,
      "worker": 0,
-     "compute_ms": 92.7
+     "compute_ms": 84.4
     }
    },
-   "q": "Is there a red ball on the desk?",
+   "q": "Is there a book on the desk?",
    "expected": [
     "yes"
    ],
-   "transcript": "Is there a red ball on the desk?",
-   "answer": "Yes, there's a red sphere on the desk to the right of the green mug.",
+   "transcript": "Is there a book on the desk?",
+   "answer": "Yes, there's a red physics book right down here on the desk.",
    "correct": true,
-   "ttfab_client_ms": 414.6,
-   "ttfab_server_ms": 395.5,
+   "ttfab_client_ms": 2401.6,
+   "ttfab_server_ms": 2394.8,
    "stages_ms": {
-    "vad_endpoint": 73.4,
-    "asr": 79.3,
-    "llm_ttft": 141.2,
-    "first_phrase": 5.5,
-    "tts_first": 93.8,
+    "vad_endpoint": 64.9,
+    "asr": 61.8,
+    "llm_ttft": 2131.4,
+    "first_phrase": 49.5,
+    "tts_first": 85.3,
     "wait_commit_or_send": 0.9
    },
    "speculative_restarts": 0
@@ -1453,27 +854,19 @@
    "kind": "text",
    "path": "text",
    "path_reason": "description is fresh",
-   "llm_backend": "groq:qwen/qwen3.8-27b",
+   "llm_backend": "gemini (groq unavailable)",
    "detail": {
     "asr": {
      "queue_ms": 0.1,
      "worker": 0,
-     "compute_ms": 90.2
+     "compute_ms": 62.1
     },
-    "llm": {
-     "model": "qwen/qwen3.8-27b",
-     "lane": "turn",
-     "headers_ms": 110.0,
-     "first_token_ms": 121.7,
-     "groq_queue_ms": 49.3,
-     "groq_prompt_ms": 17.4,
-     "groq_completion_ms": 13.5
-    },
-    "loop_lag_max_ms": 1.2,
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 1.4,
     "tts1": {
-     "queue_ms": 0.2,
+     "queue_ms": 0.1,
      "worker": 0,
-     "compute_ms": 76.3
+     "compute_ms": 68.6
     }
    },
    "q": "What does the yellow sticky note say?",
@@ -1481,17 +874,258 @@
     "call mom"
    ],
    "transcript": "What does the yellow sticky note say?",
-   "answer": "It says \"Call Mom.\"",
+   "answer": "It says call mom.",
    "correct": true,
-   "ttfab_client_ms": 407.2,
-   "ttfab_server_ms": 370.3,
+   "ttfab_client_ms": 1490.1,
+   "ttfab_server_ms": 1465.3,
    "stages_ms": {
-    "vad_endpoint": 65.1,
-    "asr": 91.5,
-    "llm_ttft": 122.1,
-    "first_phrase": 12.4,
-    "tts_first": 77.5,
+    "vad_endpoint": 77.0,
+    "asr": 63.3,
+    "llm_ttft": 1224.5,
+    "first_phrase": 29.5,
+    "tts_first": 69.5,
     "wait_commit_or_send": 0.7
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": false,
+   "case": "What colour is the mug?",
+   "kind": "text",
+   "error": "no answer (heard: ['What color?', 'What color is the mug?'], stops: ['user kept talking (speculative turn dropped, nothing played)'])"
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "image over free-tier budget: last description (may be outdated)",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 60.3
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.1,
+    "tts1": {
+     "queue_ms": 0.2,
+     "worker": 0,
+     "compute_ms": 82.2
+    }
+   },
+   "q": "How many fingers am I holding up?",
+   "expected": [
+    "3",
+    "three"
+   ],
+   "transcript": "How many fingers am I holding up?",
+   "answer": "I can't see your hands right now.",
+   "correct": false,
+   "ttfab_client_ms": 1272.7,
+   "ttfab_server_ms": 1263.7,
+   "stages_ms": {
+    "vad_endpoint": 73.2,
+    "asr": 61.8,
+    "llm_ttft": 1030.0,
+    "first_phrase": 13.0,
+    "tts_first": 83.3,
+    "wait_commit_or_send": 0.8
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.0,
+     "worker": 1,
+     "compute_ms": 52.8
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.7,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 52.1
+    }
+   },
+   "q": "What colour is the mug?",
+   "expected": [
+    "green"
+   ],
+   "transcript": "What color is the mug?",
+   "answer": "It's green.",
+   "correct": true,
+   "ttfab_client_ms": 926.2,
+   "ttfab_server_ms": 875.0,
+   "stages_ms": {
+    "vad_endpoint": 80.3,
+    "asr": 53.4,
+    "llm_ttft": 641.1,
+    "first_phrase": 46.3,
+    "tts_first": 53.1,
+    "wait_commit_or_send": 0.4
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 62.7
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.2,
+    "tts1": {
+     "queue_ms": 0.2,
+     "worker": 0,
+     "compute_ms": 89.2
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "call mom"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "It says call mom right there on the wall.",
+   "correct": true,
+   "ttfab_client_ms": 1736.2,
+   "ttfab_server_ms": 1739.1,
+   "stages_ms": {
+    "vad_endpoint": 65.4,
+    "asr": 63.9,
+    "llm_ttft": 1511.0,
+    "first_phrase": 6.4,
+    "tts_first": 90.4,
+    "wait_commit_or_send": 0.9
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 54.6
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.1,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 68.3
+    }
+   },
+   "q": "What colour is the mug?",
+   "expected": [
+    "green"
+   ],
+   "transcript": "What color is the mug?",
+   "answer": "That mug is green.",
+   "correct": true,
+   "ttfab_client_ms": 1228.0,
+   "ttfab_server_ms": 1251.2,
+   "stages_ms": {
+    "vad_endpoint": 64.9,
+    "asr": 55.7,
+    "llm_ttft": 666.4,
+    "first_phrase": 393.4,
+    "tts_first": 69.3,
+    "wait_commit_or_send": 0.7
+   },
+   "speculative_restarts": 1
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 62.5
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.2,
+    "tts1": {
+     "queue_ms": 0.2,
+     "worker": 0,
+     "compute_ms": 97.5
+    }
+   },
+   "q": "Is there a red ball on the desk?",
+   "expected": [
+    "yes"
+   ],
+   "transcript": "Is there a red ball on the desk?",
+   "answer": "Yes, there's a red sphere right there on the desk.",
+   "correct": true,
+   "ttfab_client_ms": 3272.4,
+   "ttfab_server_ms": 3309.2,
+   "stages_ms": {
+    "vad_endpoint": 68.6,
+    "asr": 63.5,
+    "llm_ttft": 3025.8,
+    "first_phrase": 50.8,
+    "tts_first": 98.8,
+    "wait_commit_or_send": 0.9
+   },
+   "speculative_restarts": 0
+  },
+  {
+   "ok": true,
+   "kind": "text",
+   "path": "text",
+   "path_reason": "description is fresh",
+   "llm_backend": "gemini (groq unavailable)",
+   "detail": {
+    "asr": {
+     "queue_ms": 0.1,
+     "worker": 1,
+     "compute_ms": 63.5
+    },
+    "groq_error": "all groq models over budget",
+    "loop_lag_max_ms": 2.3,
+    "tts1": {
+     "queue_ms": 0.1,
+     "worker": 0,
+     "compute_ms": 66.1
+    }
+   },
+   "q": "What does the yellow sticky note say?",
+   "expected": [
+    "call mom"
+   ],
+   "transcript": "What does the yellow sticky note say?",
+   "answer": "It says call mom.",
+   "correct": true,
+   "ttfab_client_ms": 700.3,
+   "ttfab_server_ms": 655.7,
+   "stages_ms": {
+    "vad_endpoint": 77.1,
+    "asr": 65.0,
+    "llm_ttft": 395.0,
+    "first_phrase": 50.0,
+    "tts_first": 67.0,
+    "wait_commit_or_send": 0.6
    },
    "speculative_restarts": 0
   }

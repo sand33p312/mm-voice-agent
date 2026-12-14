@@ -347,3 +347,30 @@ def test_false_barge_in_resumes_the_unheard_rest():
     assert t.cancelled and r.path == "resume" and a.stats["resumed"] == 1
     assert r.response and LONG.endswith(r.response) and len(out["bytes"]) > n_before
     assert a.history[-1]["content"] == LONG          # full answer restored once resumed
+
+
+def test_unfinished_sounding_turn_defers_the_llm_request_until_near_the_gate():
+    """'and the...' waits ~1 s at the commit gate and usually gets cancelled: its request starts
+    ~300 ms before the gate instead of at once, so a cancelled one costs no API request."""
+    async def go():
+        llm = FakeLLM()
+        a, out = make_agent(llm, transcript="So what about the")
+        a.cfg = SimpleNamespace(**{**vars(CFG), "llm_lead_ms": 300})
+        a._on_paused(paused(end_ago_ms=0))
+        await asyncio.sleep(0.4)
+        early = len(llm.calls)
+        await asyncio.sleep(0.8)
+        return early, len(llm.calls), a
+    early, later, a = asyncio.run(go())
+    assert early == 0 and later == 1 and a.stats["llm_deferred"] == 1
+
+
+def test_no_hedge_when_daily_requests_are_nearly_used_up():
+    async def go():
+        llm = ChainLLM(slow={"m1"})
+        a, out = make_agent(llm)
+        a.cfg = _chain_cfg(hedge_after_ms=100)
+        llm.budget("m1").remaining_requests = 12
+        return llm, await run_turn(a, paused(end_ago_ms=0), wait=1.0)
+    llm, t = asyncio.run(go())
+    assert [c[0] for c in llm.calls] == ["m1"] and "hedged" not in t.detail

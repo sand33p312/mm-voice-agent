@@ -49,7 +49,9 @@ async def main() -> int:
                 print(f"  {model:28s} ANSWERED WITH NO TEXT (all output tokens spent on hidden reasoning?)")
             else:
                 ok += 1
-                print(f"  {model:28s} ok  first token {first or 0:5.0f} ms  ({text.strip()[:30]!r})")
+                left = llm.budget(model).remaining_requests
+                left = f"  requests left today: {left}" if left is not None else ""
+                print(f"  {model:28s} ok  first token {first or 0:5.0f} ms  ({text.strip()[:30]!r}){left}")
     finally:
         await llm.aclose()
     if ok == 0:

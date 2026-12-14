@@ -18,6 +18,8 @@ and keeps vision off the critical path entirely.
 | VAD recall, false triggers (4 noise conditions) | precise | **100% recall, 0 false triggers, onset error 6 to 13 ms** |
 | Video frames analysed by the VLM | few, informative | **11 of 410 frames (97% saved), 10/10 scene changes, 0 decoys** |
 
+**Demo video:** [Google Drive](https://drive.google.com/file/d/1hnfnG2hVBQghG7JXrDJ8iqn7Y1DOX6yA/view?usp=sharing)
+
 All numbers are client-measured; how and why is in the report:
 [PDF](docs/REPORT.pdf) (LaTeX source in [`docs/report/`](docs/report/report.tex)) or
 [Markdown](docs/REPORT.md).
@@ -106,7 +108,7 @@ variable `SACCADE_<FIELD>`, for example:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `SACCADE_GROQ_TEXT_MODELS` | `qwen/qwen3.8-27b,openai/gpt-oss-20b` | answer models, tried in order (per-model rate limits) |
+| `SACCADE_GROQ_TEXT_MODELS` | `qwen/qwen3.8-27b,openai/gpt-oss-20b` | answer models, tried in order (each has its own daily limit) |
 | `SACCADE_HEDGE_AFTER_MS` | `220` | send a second request on another connection if no first token by then |
 | `SACCADE_ASR_AUDIO_CTX` | `8` | Whisper encoder window in seconds (`full` = 30 s) |
 | `SACCADE_DESCRIBER_BACKENDS` | `gemini,groq` | background scene describer, in order |

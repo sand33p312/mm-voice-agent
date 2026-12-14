@@ -168,13 +168,22 @@ class LLMClient:
         return {}
 
     # ------------------------------------------------------------------ warmth
-    async def warm(self) -> None:
+    async def warm(self, check_keys: bool = True) -> None:
+        """Open (or keep open) the TLS connections. The first call checks the keys with a real API
+        request; keep-alive calls only touch the host root (a 404 that costs no API request), so
+        holding the connections warm never eats into a requests-per-day limit."""
         jobs = []
         if self.groq_key:
             for client in self.lanes.values():
-                jobs.append(client.get(f"{GROQ_URL}/models", headers=self._groq_headers()))
+                if check_keys:
+                    jobs.append(client.get(f"{GROQ_URL}/models", headers=self._groq_headers()))
+                else:
+                    jobs.append(client.get("https://api.groq.com/"))
         if self.gemini_key:
-            jobs.append(self.http.get(f"{GEMINI_URL}/{self.gemini_model}", headers={"x-goog-api-key": self.gemini_key}))
+            if check_keys:
+                jobs.append(self.http.get(f"{GEMINI_URL}/{self.gemini_model}", headers={"x-goog-api-key": self.gemini_key}))
+            else:
+                jobs.append(self.http.get("https://generativelanguage.googleapis.com/"))
         for r in await asyncio.gather(*jobs, return_exceptions=True):
             if isinstance(r, Exception):
                 log.warning("warm-up failed: %r", r)
@@ -184,9 +193,11 @@ class LLMClient:
 
     def start_keepalive(self, every_s: float = 25.0) -> None:
         async def loop():
+            first = True
             while True:
                 try:
-                    await self.warm()
+                    await self.warm(check_keys=first)
+                    first = False
                 except Exception as e:  # noqa: BLE001
                     log.debug("keepalive: %r", e)
                 await asyncio.sleep(every_s)

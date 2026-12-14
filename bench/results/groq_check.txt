@@ -1,2 +1,2 @@
-  qwen/qwen3.8-27b             ok  first token   112 ms  ('Hello there friend')
-  openai/gpt-oss-20b           ok  first token   429 ms  ('Hi there, friend!')
+  qwen/qwen3.8-27b             ok  first token   120 ms  ('Hello there friend')  requests left today: 4
+  openai/gpt-oss-20b           ok  first token   567 ms  ('Hi there, friend.')  requests left today: 4

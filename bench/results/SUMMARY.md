@@ -1,8 +1,8 @@
 # Benchmark summary
 
-2026-12-13 14:26 on Apple M1, 8 GB RAM, Darwin 27.2.1
+2026-12-14 23:12 on Apple M1, 8 GB RAM, Darwin 27.2.1
 
-**Unit tests:** 51 passed in 16.89s
+**Unit tests:** 53 passed in 18.78s
 
 ## Phase 1: VAD (labelled tracks)
 
@@ -33,13 +33,13 @@ every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0    
 ## Phase 3: Whisper encoder window
 
 ```
-  window  full  WER   1.8%  empty  0  median   155 ms  p90   200 ms
-  window    15 s  WER   1.8%  empty  0  median    85 ms  p90   109 ms
-  window    10 s  WER   1.8%  empty  0  median    71 ms  p90    91 ms
-  window     8 s  WER   1.8%  empty  0  median    64 ms  p90    88 ms
-  window     6 s  WER   2.8%  empty  1  median    58 ms  p90    80 ms
-  window     4 s  WER  22.2%  empty 13  median    61 ms  p90   640 ms
-  window short  WER  33.0%  empty 24  median    79 ms  p90   853 ms
+  window  full  WER   1.8%  empty  0  median   151 ms  p90   163 ms
+  window    15 s  WER   1.8%  empty  0  median    86 ms  p90   116 ms
+  window    10 s  WER   1.8%  empty  0  median    70 ms  p90    89 ms
+  window     8 s  WER   1.8%  empty  0  median    64 ms  p90    83 ms
+  window     6 s  WER   2.8%  empty  1  median    56 ms  p90    80 ms
+  window     4 s  WER  22.2%  empty 13  median    60 ms  p90   634 ms
+  window short  WER  33.0%  empty 24  median    73 ms  p90   661 ms
   chosen: 8 (smallest window with the full window's accuracy)
 ```
 
@@ -47,16 +47,17 @@ every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0    
 
 ```
 ================ TTFAB (client-measured, from the true end of speech) ================
-all         n= 30  p50    402  p90    514  p95    647  mean    433  min   315  max    812  <500ms  25/30  accuracy 30/30
-            median stages: {'vad_endpoint': 73.5, 'asr': 73.0, 'llm_ttft': 126.0, 'first_phrase': 12.4, 'tts_first': 80.3, 'wait_commit_or_send': 0.6}
-text path   n= 29  p50    402  p90    511  p95    521  mean    426  min   315  max    812  <500ms  25/29  accuracy 29/29
-            median stages: {'vad_endpoint': 73.5, 'asr': 72.5, 'llm_ttft': 125.9, 'first_phrase': 12.4, 'tts_first': 80.2, 'wait_commit_or_send': 0.6}
-image path  n=  1  p50    647  p90    647  p95    647  mean    647  min   647  max    647  <500ms    0/1  accuracy 1/1
-            median stages: {'vad_endpoint': 73.2, 'asr': 77.6, 'llm_ttft': 397.8, 'first_phrase': 12.2, 'tts_first': 84.4, 'wait_commit_or_send': 0.5}
-answered by: {'groq:qwen/qwen3.8-27b': 30}
-slow first tokens (>300 ms): 2  hedged 1  hedge won 1
-   llm_ttft   477  hedged=qwen/qwen3.8-27b     won=True  lane=hedge  headers   238.5 ms  groq queue  170.3 ms  loop lag    2.8 ms
-   llm_ttft   398  hedged=None                 won=False lane=turn   headers   248.3 ms  groq queue  190.8 ms  loop lag    1.2 ms
+all         n= 26  p50   1168  p90   2402  p95   3272  mean   1385  min   385  max   3628  <500ms   3/26  accuracy 24/26
+            median stages: {'vad_endpoint': 71.0, 'asr': 61.9, 'llm_ttft': 817.1, 'first_phrase': 29.4, 'tts_first': 78.8, 'wait_commit_or_send': 0.7}
+text path   n= 26  p50   1168  p90   2402  p95   3272  mean   1385  min   385  max   3628  <500ms   3/26  accuracy 24/26
+            median stages: {'vad_endpoint': 71.0, 'asr': 61.9, 'llm_ttft': 817.1, 'first_phrase': 29.4, 'tts_first': 78.8, 'wait_commit_or_send': 0.7}
+answered by: {'groq:qwen/qwen3.8-27b': 3, 'groq:openai/gpt-oss-20b': 2, 'gemini (groq unavailable)': 21}
+  note: Gemini answers mean Groq was rate limited (see scripts/groq_check.py); those runs
+        measure the fallback, not the main path.
+slow first tokens (>300 ms): 23  hedged 1  hedge won 1
+   llm_ttft   355  hedged=openai/gpt-oss-20b   won=True  lane=hedge  headers   103.4 ms  groq queue   47.9 ms  loop lag    0.5 ms
+   llm_ttft   514  hedged=None                 won=False lane=turn   headers   512.6 ms  groq queue  371.7 ms  loop lag    1.2 ms
+   llm_ttft  3400  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.5 ms
 ```
 
 ## Phase 4: echo gate (offline)
@@ -84,11 +85,11 @@ slow first tokens (>300 ms): 2  hedged 1  hedge won 1
 
 ```
 ================ barge-in (client-measured from the first voiced sample) ================
-stage 1  duck received  n=22  p50    29  p90    43  max    54  mean    31 ms
-stage 2  stop received  n=22  p50    65  p90   126  max   398  mean    92 ms
-         stop under 150 ms: 20/22   audio after stop: 0 chunks
-backchannel resumed: 6/6   resume gap n=6  p50  1315  p90  1958  max  1958  mean  1345 ms
-echo at -30 dB: false stops 0/4   withdrawn ducks 0
-echo at -20 dB: false stops 1/4   withdrawn ducks 1
-skipped runs: 0
+stage 1  duck received  n=21  p50    24  p90   104  max   148  mean    43 ms
+stage 2  stop received  n=21  p50    66  p90   164  max   426  mean    96 ms
+         stop under 150 ms: 18/21   audio after stop: 0 chunks
+backchannel resumed: 5/5   resume gap n=5  p50  1035  p90  1114  max  1114  mean  1004 ms
+echo at -30 dB: false stops 1/4   withdrawn ducks 1
+echo at -20 dB: false stops 0/3   withdrawn ducks 1
+skipped runs: 2
 ```

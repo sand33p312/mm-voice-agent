@@ -1,43 +1,64 @@
 synthesising 16 spoken questions (cached after the first time)...
-[ 1/30] tex>text  TTFAB    488 ms (server   525)  OK  Q: 'Is there a red ball on the desk?' -> "Yes, there's a small red sphere on the desk to the right."
-[ 2/30] tex>text  TTFAB    453 ms (server   422)  OK  Q: 'What colour is the mug?' -> 'The mug is blue.'
-[ 3/30] tex>text  TTFAB    400 ms (server   391)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "BUY MILK".'
-[ 4/30] tex>text  TTFAB    405 ms (server   388)  OK  Q: 'Is there a book on the desk?' -> "No, I don't see any books on the desk."
-[ 5/30] tex>text  TTFAB    366 ms (server   349)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "CALL MOM."'
-[ 6/30] tex>text  TTFAB    358 ms (server   312)  OK  Q: 'What colour is the mug?' -> "It's green."
-[ 7/30] tex>text  TTFAB    511 ms (server   486)  OK  Q: 'Is there a book on the desk?' -> "No, I don't see a book on the desk."
-[ 8/30] tex>text  TTFAB    413 ms (server   392)  OK  Q: 'Is there a red ball on the desk?' -> "Yes, there's a red sphere sitting on the desk to the right of the gree"
-[ 9/30] tex>text  TTFAB    459 ms (server   456)  OK  Q: 'What colour is the mug?' -> 'The mug is green.'
-[10/30] tex>text  TTFAB    402 ms (server   357)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "CALL MOM."'
-[11/30] tex>text  TTFAB    398 ms (server   401)  OK  Q: 'Is there a red ball on the desk?' -> "Yes, there's a red ball on the desk to the right of the green mug."
-[12/30] tex>text  TTFAB    354 ms (server   361)  OK  Q: 'What colour is the mug?' -> 'The mug is green.'
-[13/30] tex>text  TTFAB    353 ms (server   342)  OK  Q: 'What colour is the mug?' -> "It's blue."
-[14/30] tex>text  TTFAB    472 ms (server   437)  OK  Q: 'Is there a book on the desk?' -> 'Yes, there\'s a red book on the desk with "PHYSICS" written on it.'
-[15/30] tex>text  TTFAB    812 ms (server   808)  OK  Q: 'Is there a red ball on the desk?' -> 'No, there\'s no red ball on the desk. I see a red book with "PHYSICS" o'
-[16/30] tex>image TTFAB    647 ms (server   648)  OK  Q: 'What does the yellow sticky note say?' -> 'It says “Call Mom.”'
-[17/30] tex>text  TTFAB    471 ms (server   430)  OK  Q: 'Is there a book on the desk?' -> "No, I don't see a book on the desk."
-[18/30] tex>text  TTFAB    387 ms (server   337)  OK  Q: 'What colour is the mug?' -> 'The mug is green.'
-[19/30] tex>text  TTFAB    521 ms (server   492)  OK  Q: 'Is there a book on the desk?' -> "No, I don't see a book on the desk."
-[20/30] tex>text  TTFAB    369 ms (server   362)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "Call Mom."'
-[21/30] tex>text  TTFAB    392 ms (server   357)  OK  Q: 'What number is on the small white card?' -> '42.'
-[22/30] tex>text  TTFAB    435 ms (server   404)  OK  Q: 'Is there a book on the desk?' -> 'Yeah, there\'s a red book on the desk with "PHYSICS" written on it.'
-[23/30] tex>text  TTFAB    386 ms (server   369)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "CALL MOM".'
-[24/30] tex>text  TTFAB    315 ms (server   334)  OK  Q: 'What colour is the mug?' -> "It's green."
-[25/30] tex>text  TTFAB    340 ms (server   331)  OK  Q: 'How many fingers am I holding up?' -> 'Three.'
-[26/30] tex>text  TTFAB    514 ms (server   488)  OK  Q: 'What colour is the mug?' -> 'The mug is green.'
-[27/30] tex>text  TTFAB    389 ms (server   384)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "CALL MOM".'
-[28/30] tex>text  TTFAB    354 ms (server   353)  OK  Q: 'What colour is the mug?' -> 'The mug is green.'
-[29/30] tex>text  TTFAB    415 ms (server   396)  OK  Q: 'Is there a red ball on the desk?' -> "Yes, there's a red sphere on the desk to the right of the green mug."
-[30/30] tex>text  TTFAB    407 ms (server   370)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "Call Mom."'
+[ 1/30] tex>text  TTFAB    392 ms (server   382)  OK  Q: 'Is there a red ball on the desk?' -> "Yes, there's a small red ball sitting on the table to the right of the"
+[ 2/30] tex>text  TTFAB    385 ms (server   338)  OK  Q: 'What colour is the mug?' -> "It's blue."
+[ 3/30] tex>text  TTFAB    428 ms (server   404)  OK  Q: 'What does the yellow sticky note say?' -> 'It says "BUY MILK" in black capital letters.'
+[ 4/30] tex>text  TTFAB    588 ms (server   571)  BAD Q: 'Is there a book on the desk?' -> 'I don’t see a book on the desk.'
+[ 5/30] tex>text  TTFAB    712 ms (server   695)  OK  Q: 'What does the yellow sticky note say?' -> 'CALL MOM.'
+[ 6/30] tex>text  TTFAB   3628 ms (server  3582)  OK  Q: 'What colour is the mug?' -> "It's green."
+[ 7/30] tex>text  TTFAB   1006 ms (server   981)  OK  Q: 'Is there a book on the desk?' -> "I don't see a book there, just a green mug and a red sphere."
+[ 8/30] tex>text  TTFAB   2276 ms (server  2255)  OK  Q: 'Is there a red ball on the desk?' -> 'Yes, there is one right on the right.'
+[ 9/30] tex>text  TTFAB   2552 ms (server  2565)  OK  Q: 'What colour is the mug?' -> "It's green."
+[10/30] tex>text  TTFAB   1168 ms (server  1131)  OK  Q: 'What does the yellow sticky note say?' -> 'It says call mom on it.'
+[11/30] FAILED no answer (heard: ['Is there a way to', 'Is there a red?', 'Is there a red ball on the desk?'], stops: ['user kept talking (speculative turn dropped, nothing played)', 'user resumed while the answer was playing'])
+[12/30] FAILED no answer (heard: ['What color?', 'What color is the mug?'], stops: ['user started speaking over the answer', 'user kept talking (speculative turn dropped, nothing played)'])
+[13/30] tex>text  TTFAB    986 ms (server   991)  OK  Q: 'What colour is the mug?' -> 'That mug is blue.'
+[14/30] tex>text  TTFAB   2176 ms (server  2157)  OK  Q: 'Is there a book on the desk?' -> 'Yes, there is a red one at the bottom left.'
+[15/30] tex>text  TTFAB   1257 ms (server  1268)  OK  Q: 'Is there a red ball on the desk?' -> "No, there's a red book instead."
+[16/30] tex>text  TTFAB   1351 ms (server  1360)  OK  Q: 'What does the yellow sticky note say?' -> 'It says call mom.'
+[17/30] tex>text  TTFAB    974 ms (server   933)  OK  Q: 'Is there a book on the desk?' -> "I don't see any books on the desk."
+[18/30] FAILED no answer (heard: ['What color is the mug?'], stops: [])
+[19/30] tex>text  TTFAB   1112 ms (server  1075)  OK  Q: 'Is there a book on the desk?' -> "I don't see any books here."
+[20/30] tex>text  TTFAB    713 ms (server   730)  OK  Q: 'What does the yellow sticky note say?' -> 'It says call mom.'
+[21/30] tex>text  TTFAB   1267 ms (server  1224)  OK  Q: 'What number is on the small white card?' -> 'That white card has the number forty-two on it.'
+[22/30] tex>text  TTFAB   2402 ms (server  2395)  OK  Q: 'Is there a book on the desk?' -> "Yes, there's a red physics book right down here on the desk."
+[23/30] tex>text  TTFAB   1490 ms (server  1465)  OK  Q: 'What does the yellow sticky note say?' -> 'It says call mom.'
+[24/30] FAILED no answer (heard: ['What color?', 'What color is the mug?'], stops: ['user kept talking (speculative turn dropped, nothing played)'])
+[25/30] tex>text  TTFAB   1273 ms (server  1264)  BAD Q: 'How many fingers am I holding up?' -> "I can't see your hands right now."
+[26/30] tex>text  TTFAB    926 ms (server   875)  OK  Q: 'What colour is the mug?' -> "It's green."
+[27/30] tex>text  TTFAB   1736 ms (server  1739)  OK  Q: 'What does the yellow sticky note say?' -> 'It says call mom right there on the wall.'
+[28/30] tex>text  TTFAB   1228 ms (server  1251)  OK  Q: 'What colour is the mug?' -> 'That mug is green.'
+[29/30] tex>text  TTFAB   3272 ms (server  3309)  OK  Q: 'Is there a red ball on the desk?' -> "Yes, there's a red sphere right there on the desk."
+[30/30] tex>text  TTFAB    700 ms (server   656)  OK  Q: 'What does the yellow sticky note say?' -> 'It says call mom.'
 
 ================ TTFAB (client-measured, from the true end of speech) ================
-all         n= 30  p50    402  p90    514  p95    647  mean    433  min   315  max    812  <500ms  25/30  accuracy 30/30
-            median stages: {'vad_endpoint': 73.5, 'asr': 73.0, 'llm_ttft': 126.0, 'first_phrase': 12.4, 'tts_first': 80.3, 'wait_commit_or_send': 0.6}
-text path   n= 29  p50    402  p90    511  p95    521  mean    426  min   315  max    812  <500ms  25/29  accuracy 29/29
-            median stages: {'vad_endpoint': 73.5, 'asr': 72.5, 'llm_ttft': 125.9, 'first_phrase': 12.4, 'tts_first': 80.2, 'wait_commit_or_send': 0.6}
-image path  n=  1  p50    647  p90    647  p95    647  mean    647  min   647  max    647  <500ms    0/1  accuracy 1/1
-            median stages: {'vad_endpoint': 73.2, 'asr': 77.6, 'llm_ttft': 397.8, 'first_phrase': 12.2, 'tts_first': 84.4, 'wait_commit_or_send': 0.5}
-answered by: {'groq:qwen/qwen3.8-27b': 30}
-slow first tokens (>300 ms): 2  hedged 1  hedge won 1
-   llm_ttft   477  hedged=qwen/qwen3.8-27b     won=True  lane=hedge  headers   238.5 ms  groq queue  170.3 ms  loop lag    2.8 ms
-   llm_ttft   398  hedged=None                 won=False lane=turn   headers   248.3 ms  groq queue  190.8 ms  loop lag    1.2 ms
+all         n= 26  p50   1168  p90   2402  p95   3272  mean   1385  min   385  max   3628  <500ms   3/26  accuracy 24/26
+            median stages: {'vad_endpoint': 71.0, 'asr': 61.9, 'llm_ttft': 817.1, 'first_phrase': 29.4, 'tts_first': 78.8, 'wait_commit_or_send': 0.7}
+text path   n= 26  p50   1168  p90   2402  p95   3272  mean   1385  min   385  max   3628  <500ms   3/26  accuracy 24/26
+            median stages: {'vad_endpoint': 71.0, 'asr': 61.9, 'llm_ttft': 817.1, 'first_phrase': 29.4, 'tts_first': 78.8, 'wait_commit_or_send': 0.7}
+answered by: {'groq:qwen/qwen3.8-27b': 3, 'groq:openai/gpt-oss-20b': 2, 'gemini (groq unavailable)': 21}
+  note: Gemini answers mean Groq was rate limited (see scripts/groq_check.py); those runs
+        measure the fallback, not the main path.
+slow first tokens (>300 ms): 23  hedged 1  hedge won 1
+   llm_ttft   355  hedged=openai/gpt-oss-20b   won=True  lane=hedge  headers   103.4 ms  groq queue   47.9 ms  loop lag    0.5 ms
+   llm_ttft   514  hedged=None                 won=False lane=turn   headers   512.6 ms  groq queue  371.7 ms  loop lag    1.2 ms
+   llm_ttft  3400  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.5 ms
+   llm_ttft   701  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.1 ms
+   llm_ttft  2016  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.2 ms
+   llm_ttft   824  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.1 ms
+   llm_ttft   922  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.8 ms
+   llm_ttft   743  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.2 ms
+   llm_ttft  1863  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.3 ms
+   llm_ttft   978  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.6 ms
+   llm_ttft  1149  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.5 ms
+   llm_ttft   704  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.2 ms
+   llm_ttft   810  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.2 ms
+   llm_ttft   500  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.2 ms
+   llm_ttft  1011  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.1 ms
+   llm_ttft  2131  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.6 ms
+   llm_ttft  1224  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    1.4 ms
+   llm_ttft  1030  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.1 ms
+   llm_ttft   641  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.7 ms
+   llm_ttft  1511  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.2 ms
+   llm_ttft   666  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.1 ms
+   llm_ttft  3026  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.2 ms
+   llm_ttft   395  hedged=None                 won=False lane=None   headers    None ms  groq queue   None ms  loop lag    2.3 ms

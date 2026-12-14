@@ -70,7 +70,10 @@ class Config:
     # each on the free tier), so a chain both multiplies the daily budget and gives the hedge a second,
     # independent model to race. A model that hits a long 429 (daily cap) or rejects the request is
     # skipped until it recovers. Image turns use groq_model (vision) and then Gemini.
-    groq_text_models: str = "qwen/qwen3.8-27b,openai/gpt-oss-20b"   # llama-3.1-8b-instant: 404 on this account
+    # Each model has its own free-tier allowance (100 requests a day each), so a longer chain lasts
+    # longer. The llama-3.x models returned 404 on the development account (free tier).
+    groq_text_models: str = "qwen/qwen3.8-27b,openai/gpt-oss-20b"
+    llm_lead_ms: float = 300            # unfinished-sounding turns start the LLM this long before the commit gate
     groq_itpm: int = 7000               # Groq free tier: input tokens per minute (vision model)
     await_description_ms: float = 400   # wait for an in-flight scene description if it should finish within this
     speech_in_process: bool = True

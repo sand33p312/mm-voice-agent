@@ -1,11 +1,11 @@
 64 questions, 436 words, 4 noise conditions
-  window  full  WER   1.8%  empty  0  median   155 ms  p90   200 ms
-  window    15 s  WER   1.8%  empty  0  median    85 ms  p90   109 ms
-  window    10 s  WER   1.8%  empty  0  median    71 ms  p90    91 ms
-  window     8 s  WER   1.8%  empty  0  median    64 ms  p90    88 ms
-  window     6 s  WER   2.8%  empty  1  median    58 ms  p90    80 ms
-  window     4 s  WER  22.2%  empty 13  median    61 ms  p90   640 ms
-  window short  WER  33.0%  empty 24  median    79 ms  p90   853 ms
+  window  full  WER   1.8%  empty  0  median   151 ms  p90   163 ms
+  window    15 s  WER   1.8%  empty  0  median    86 ms  p90   116 ms
+  window    10 s  WER   1.8%  empty  0  median    70 ms  p90    89 ms
+  window     8 s  WER   1.8%  empty  0  median    64 ms  p90    83 ms
+  window     6 s  WER   2.8%  empty  1  median    56 ms  p90    80 ms
+  window     4 s  WER  22.2%  empty 13  median    60 ms  p90   634 ms
+  window short  WER  33.0%  empty 24  median    73 ms  p90   661 ms
   chosen: 8 (smallest window with the full window's accuracy)
     [clean] 'Hmm, wait. What brand is this bottle?' -> 'Him wait. What brand is this bottle?'
     [clean] 'What time does the clock on the wall show?' -> 'What time does the clock on the world show?'

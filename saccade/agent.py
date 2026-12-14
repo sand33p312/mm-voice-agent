@@ -141,7 +141,7 @@ class Agent:
         self._ttft_hist: dict[str, collections.deque] = {}     # recent first-token times per model (hedge timing)
         self.stats = {"keepwarm_jobs": 0, "hedged": 0, "hedge_won": 0, "turns": 0, "answered": 0, "speculative_cancelled": 0, "ignored": 0, "barge_ins": 0,
                       "image_path": 0, "text_path": 0, "errors": 0, "waited_for_description": 0,
-                      "image_skipped_budget": 0, "ducks": 0, "ducks_undone": 0, "resumed": 0, "premature_commits": 0, "llm_retries": 0, "llm_model_fallbacks": 0, "llm_fallback_gemini": 0}
+                      "image_skipped_budget": 0, "ducks": 0, "ducks_undone": 0, "resumed": 0, "premature_commits": 0, "llm_deferred": 0, "llm_retries": 0, "llm_model_fallbacks": 0, "llm_fallback_gemini": 0}
 
     # ------------------------------------------------------------------ events
     async def run(self) -> None:
@@ -419,6 +419,17 @@ class Agent:
             # 2. turn-taking gate: commit after enough silence for THIS transcript
             commit_at = t.end_t + commit_delay_ms(text) * self._commit_scale
             t.subtasks.append(asyncio.create_task(self._commit_timer(t, commit_at)))
+            # Every request counts against the provider's requests-per-day limit (Groq free tier:
+            # 100 per model per day). A transcript that sounds unfinished ("and the...") waits a full
+            # second at the commit gate and the user usually goes on talking, so its speculative
+            # request would be wasted. Start it only shortly before the gate opens; complete-sounding
+            # questions (the common case) still start at once.
+            if completeness(text) == "incomplete":
+                lead = getattr(self.cfg, "llm_lead_ms", 300)
+                delay = (commit_at - lead - now_ms()) / 1000
+                if delay > 0:
+                    self.stats["llm_deferred"] += 1
+                    await asyncio.sleep(delay)
             # 3. prompt: history + camera context + transcript
             ctx = await self._visual_context(t)
             t.path, t.path_reason, t.keyframe_id = ctx.mode, ctx.reason, ctx.keyframe_id
@@ -586,6 +597,10 @@ class Agent:
         f = getattr(self.llm, "available", None)
         return f(model) if f else True
 
+    def _requests_left(self, model: str) -> int | None:
+        b = self._budget(model) if hasattr(self.llm, "budget") else None
+        return getattr(b, "remaining_requests", None) if b is not None else None
+
     def _budget(self, model: str):
         f = getattr(self.llm, "budget", None)
         return f(model) if f else self.llm.groq_budget
@@ -636,6 +651,8 @@ class Agent:
         t.subtasks.extend(tasks)
         winner, failed = None, set()
         hedge_s = self._hedge_after_s(model, messages)
+        if self._requests_left(model) is not None and self._requests_left(model) < 40:
+            hedge_s = None                         # requests-per-day nearly used up: no duplicates
         if getattr(self.cfg, "hedge_model", "same") == "next":
             hedge_to = backup or (model if not hasattr(self.llm, "budget") else None)
         else:
