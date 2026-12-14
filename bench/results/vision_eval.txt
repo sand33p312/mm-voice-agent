@@ -8,7 +8,7 @@ uniform@11              11  97.3%    0.70      yes       3        0      1.0    
 1 fps                   82  80.0%    1.00      yes      51       16      0.4      0.8     167,936
 every frame (5 fps)    410   0.0%    1.00      yes     312       63      0.0      0.0     839,680
 
-selector: {'frames': 410, 'keyframes': 11, 'transients_rejected': 2, 'forced': 1, 'restored': 1}   -> /Users/sandeep/Desktop/mm-voice-agent/bench/results/vision_eval.json
+selector: {'frames': 410, 'keyframes': 11, 'transients_rejected': 2, 'forced': 1, 'restored': 1}   -> bench/results/vision_eval.json
 
 --- variant 1 ---
 method                sent  saved  recall  gesture  decoys  blurred  lat.med  lat.max  img tokens

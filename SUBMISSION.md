@@ -2,7 +2,7 @@
 
 | Deliverable | Where |
 |---|---|
-| Code | this archive, also at https://github.com/sand33p312/mm-voice-agent |
+| Code | this archive |
 | Report | [`docs/REPORT.pdf`](docs/REPORT.pdf) (LaTeX source in `docs/report/`, Markdown copy in `docs/REPORT.md`) |
 | Demo video | https://drive.google.com/file/d/1hnfnG2hVBQghG7JXrDJ8iqn7Y1DOX6yA/view?usp=sharing |
 | Setup and run | [`README.md`](README.md) |

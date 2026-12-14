@@ -60,7 +60,7 @@ flowchart LR
 ## Quick start (Apple Silicon Mac)
 
 ```bash
-git clone https://github.com/sand33p312/mm-voice-agent.git && cd mm-voice-agent
+# from the project folder (unzipped submission or a clone of the repository):
 bash scripts/setup_mac.sh          # Python 3.12 venv, dependencies, model files (~5 min)
 # put your free API keys in .env (created by the setup script):
 #   GROQ_API_KEY    https://console.groq.com/keys
@@ -149,7 +149,3 @@ docs/               REPORT.pdf + report/report.tex (the report), REPORT.md (same
 * Rebuild the report PDF after changing it: `cd docs/report && latexmk -pdf report.tex && cp report.pdf ../REPORT.pdf`.
 * Answers that need the image itself (the scene is changing while you ask) take 0.6 to 1.2 s:
   sending an image to a cloud VLM costs that much on its own. See the report, section 7.
-
-## Author
-
-Sandeep ([@sand33p312](https://github.com/sand33p312))
